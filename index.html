@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeyroad: Bee Swarm planner</title>
+<meta name="description" content="Fan-made Bee Swarm Simulator planner: build a hive, plan upgrades by date and browse all gear with prices and materials.">
+<meta name="theme-color" content="#12110e">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+.solo :is([data-t=community],#who,[data-a="go:community"],claude-share,.acct){display:none!important}html:not(.solo) .noacct{display:none}
+:root{color-scheme:dark;--bg:#12110e;--hexbg:#211e16;--card:#1c1a15;--soft:#2a2720;--ink:#fff8e1;--mute:#c2b99f;--line:#3b372b;--go:#ffd21f;--goink:#17140a;--deep:#ffd21f;--gold:#ffd21f;--bad:#ff9a88;
+--red:#7a332a;--blue:#254f83;--white:#565142;--shadow:none}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--hexbg);--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='173.205' viewBox='0 0 300 173.205'%3E%3Cg stroke='%23000' stroke-linejoin='miter'%3E%3Cpath stroke-width='10' d='M-34.0 -43.3L-54.5 -7.8L-95.5 -7.8L-116.0 -43.3L-95.5 -78.8L-54.5 -78.8zM-34.0 129.9L-54.5 165.4L-95.5 165.4L-116.0 129.9L-95.5 94.4L-54.5 94.4zM116.0 43.3L95.5 78.8L54.5 78.8L34.0 43.3L54.5 7.8L95.5 7.8zM116.0 216.5L95.5 252.0L54.5 252.0L34.0 216.5L54.5 181.0L95.5 181.0zM266.0 -43.3L245.5 -7.8L204.5 -7.8L184.0 -43.3L204.5 -78.8L245.5 -78.8zM266.0 129.9L245.5 165.4L204.5 165.4L184.0 129.9L204.5 94.4L245.5 94.4z'/%3E%3Cpath fill='none' stroke-width='3' d='M-34.0 43.3L-54.5 78.8L-95.5 78.8L-116.0 43.3L-95.5 7.8L-54.5 7.8zM-34.0 216.5L-54.5 252.0L-95.5 252.0L-116.0 216.5L-95.5 181.0L-54.5 181.0zM41.0 -86.6L20.5 -51.1L-20.5 -51.1L-41.0 -86.6L-20.5 -122.1L20.5 -122.1zM41.0 0.0L20.5 35.5L-20.5 35.5L-41.0 0.0L-20.5 -35.5L20.5 -35.5zM41.0 86.6L20.5 122.1L-20.5 122.1L-41.0 86.6L-20.5 51.1L20.5 51.1zM41.0 173.2L20.5 208.7L-20.5 208.7L-41.0 173.2L-20.5 137.7L20.5 137.7zM116.0 -43.3L95.5 -7.8L54.5 -7.8L34.0 -43.3L54.5 -78.8L95.5 -78.8zM116.0 129.9L95.5 165.4L54.5 165.4L34.0 129.9L54.5 94.4L95.5 94.4zM191.0 -86.6L170.5 -51.1L129.5 -51.1L109.0 -86.6L129.5 -122.1L170.5 -122.1zM191.0 0.0L170.5 35.5L129.5 35.5L109.0 0.0L129.5 -35.5L170.5 -35.5zM191.0 86.6L170.5 122.1L129.5 122.1L109.0 86.6L129.5 51.1L170.5 51.1zM191.0 173.2L170.5 208.7L129.5 208.7L109.0 173.2L129.5 137.7L170.5 137.7zM266.0 43.3L245.5 78.8L204.5 78.8L184.0 43.3L204.5 7.8L245.5 7.8zM266.0 216.5L245.5 252.0L204.5 252.0L184.0 216.5L204.5 181.0L245.5 181.0zM341.0 -86.6L320.5 -51.1L279.5 -51.1L259.0 -86.6L279.5 -122.1L320.5 -122.1zM341.0 0.0L320.5 35.5L279.5 35.5L259.0 0.0L279.5 -35.5L320.5 -35.5zM341.0 86.6L320.5 122.1L279.5 122.1L259.0 86.6L279.5 51.1L320.5 51.1zM341.0 173.2L320.5 208.7L279.5 208.7L259.0 173.2L279.5 137.7L320.5 137.7z'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask:var(--h) 50% 0/300px 173.205px;mask:var(--h) 50% 0/300px 173.205px}
+h1,h2,h3{font-family:'Lilita One',Roboto,system-ui,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.1;margin:0}h2{font-size:clamp(1.7rem,4vw,2.2rem)}h3{font-size:1.2rem}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main,.top,footer{width:min(1160px,100% - 32px);margin-inline:auto}
+.top{display:flex;align-items:center;gap:12px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:8px;font:400 1.35rem 'Lilita One',Roboto,sans-serif;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:4px;margin-inline:auto;background:var(--card);border:1px solid var(--line);padding:5px;box-shadow:var(--shadow)}
+.tabs button{display:flex;gap:8px;align-items:center;border:0;background:none;padding:0 16px;min-height:42px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-current=page]{background:var(--go);color:var(--goink)}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn.main{background:var(--go);border-color:var(--go);color:var(--goink)}.btn.bad{color:var(--bad)}.btn:disabled{opacity:.45;cursor:default}
+.btn.icon{width:44px;padding:0;flex:none}
+.who{padding-left:5px;padding-right:16px}.who svg{width:34px;height:34px}
+.end{display:flex;gap:8px;align-items:center}
+@media(max-width:1000px){.tabs span{display:none}.tabs button{padding:0 14px}}
+@media(max-width:700px){
+ .tabs{position:fixed;z-index:20;left:10px;right:10px;bottom:10px;margin:0;justify-content:space-between}
+ .tabs button{flex:1;flex-direction:column;gap:1px;justify-content:center;font-size:13px;padding:0;min-height:52px;}.tabs span{display:block}
+ .end{margin-left:auto}body{padding-bottom:84px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM10 20v-6h4v6"/></symbol>
+<symbol id="i-hive" viewBox="0 0 24 24"><path d="M8.500 3.500h7L20 12l-4.500 8.500h-7L4 12z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4c5-2.500 7 2.500 12 0v9c-5 2.500-7-2.500-12 0"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3.500"/><path d="M9 7.500h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 5l8-2 8 2v7l-8 9-8-9zM8.500 10.500h7M12 7v7"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.500 14.500 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 5.500-8.500 11-8.500 11z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2 2 0 0 1 3 3L8 19z"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+</defs></svg>
+<header class="top">
+ <button class="logo" data-a="go:home" aria-label="Honeyroad home"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-Basic"/></svg>Honeyroad</button>
+ <nav class="tabs" aria-label="Main">
+  <button data-a="go:home" data-t="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+  <button data-a="go:hive" data-t="hive"><svg class="ic"><use href="#i-hive"/></svg><span>Hive</span></button>
+  <button data-a="go:road" data-t="road"><svg class="ic"><use href="#i-flag"/></svg><span>Goals</span></button>
+  <button data-a="go:gear" data-t="gear"><svg class="ic"><use href="#i-gear"/></svg><span>Gear</span></button>
+  <button data-a="go:bond" data-t="calc"><svg class="ic"><use href="#i-calc"/></svg><span>Tools</span></button>
+  <button data-a="go:community" data-t="community"><svg class="ic"><use href="#i-people"/></svg><span>Players</span></button>
+ </nav>
+ <div class="end"><claude-share></claude-share><button class="btn who" id="who" data-a="me">Create profile</button></div>
+</header>
+<main>
+<style>
+section{display:none;padding-block:10px 36px}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;box-shadow:var(--shadow)}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mute{color:var(--mute);font-size:.94rem}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.stack>*+*{margin-top:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.card{padding:18px;}}
+.hero{position:relative;overflow:hidden;min-height:clamp(380px,46vw,480px);display:flex;box-shadow:var(--shadow);--s1:#ffc814;--s2:#ffe680;--m1:#e09a00;--m2:#4a3608;--m3:#17140c;--cl:#fff}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero div{position:relative;padding:clamp(22px,4.5vw,52px);max-width:500px;color:#000}.hero .btn,.res .btn{background:#000;border-color:#000;color:#ffd21f}.hero .btn:not(.main){background:#fff;border-color:#fff;color:#000}.hero h1{font-size:clamp(2.1rem,5.4vw,3.25rem);line-height:1.04;margin-bottom:12px}.hero p{font-size:1.1rem;margin-bottom:20px;max-width:30ch}
+.fly{animation:fly 5s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(10px,-12px)}}
+@media(max-width:700px){.hero{min-height:540px;background:#ffd21f}.hero>svg{top:auto;height:55%}.hero #sun{display:none}}
+.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);padding:8px 8px 8px 18px;margin-bottom:16px}
+.peek{display:flex;gap:20px;align-items:center}.peek .mini{width:104px;flex:none}.big{font:400 clamp(1.6rem,4vw,2.1rem)/1.1 'Lilita One',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:14px;overflow:hidden;background:var(--soft)}.bar i{display:block}
+.pic{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;width:100%}.pic svg{width:92px;height:92px;flex:none;margin:-8px}.pic b{font:400 1.15rem 'Lilita One',Roboto,sans-serif;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.block{margin-top:30px}
+</style>
+<section id="home">
+ <div class="hero">
+  <svg viewBox="0 0 1160 480" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+   <defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient></defs>
+   <path fill="url(#sky)" d="M0 0h1160v480H0z"/>
+   <path id="sun" d="M1010 46h46l24 40-24 40h-46l-24-40z" style="fill:#fff;stroke:#fff" stroke-width="22"/>
+   <g style="fill:var(--cl)" opacity=".85"><path d="M540 120V88h36V58h32V36h64v26h34v26h34v32z"/><path d="M856 78V58h22V40h48v18h24v20z" opacity=".7"/></g>
+   <path style="fill:var(--m1)" d="M0 350l190-52 170 40 190-70 210 60 190-58 210 40v190H0z"/><path style="fill:#fff" fill-opacity=".14" d="M190 298l170 40-60 62zM550 268l210 60-90 60zM950 270l210 40v70z"/>
+   <path style="fill:var(--m2)" d="M0 402l240-34 260 30 330-44 330-30v156H0z"/>
+   <g id="hhive" transform="translate(800 132)"></g>
+   <path style="fill:var(--m3)" d="M0 436l300-20 300 18 280-26 280-10v84H0z"/>
+   <g id="flowers"></g>
+   <path d="M575 320l55 22 50-44 50 20 50-46" fill="none" style="stroke:var(--cl)" stroke-width="5" stroke-dasharray="10 10"/>
+   <g class="fly"><use href="#b-Basic" x="395" y="206" width="176" height="176"/></g>
+   <g class="fly" style="animation-delay:-2s"><use href="#b-Diamond" x="1024" y="170" width="124" height="124"/></g>
+   <g class="fly" style="animation-delay:-3.5s"><use href="#b-Fire" x="668" y="92" width="114" height="114"/></g>
+  </svg>
+  <div><h1>Plan your Bee Swarm hive</h1><p>Build it, see when you can afford the next upgrade, <span class="acct">and share it with other players.</span><span class="noacct">and send it to friends as a code.</span></p><div class="row" style="padding:0"><button class="btn main" data-a="go:hive">Build a hive</button><button class="btn" data-a="go:community">See shared hives</button></div></div>
+ </div>
+ <div class="two block" id="hcards"></div>
+ <div class="block" id="hcomb" hidden><div class="head"><h2>Shared by players</h2><button class="btn" data-a="go:community">See all</button></div><div class="three" id="hcom"></div></div>
+ <div class="block"><div class="head"><h2>Gear</h2><button class="btn" data-a="go:gear">See all gear</button></div><div class="shelf" id="hgear"></div></div>
+ <div class="block"><div class="head"><h2>Tools</h2></div><div class="three">
+  <button class="card pic" data-a="go:bond"><svg viewBox="0 0 64 64"><use href="#b-Puppy"/></svg><span><b>Bond</b><span class="mute">Treats to reach a level</span></span></button>
+  <button class="card pic" data-a="go:slots"><svg viewBox="0 0 64 64"><use href="#b-Carpenter"/></svg><span><b>Hive slots</b><span class="mute">Cost of the next slots</span></span></button>
+  <button class="card pic" data-a="go:wax"><svg viewBox="0 0 64 64"><use href="#b-Demo"/></svg><span><b>Wax lab</b><span class="mute">Odds before you risk it</span></span></button>
+ </div></div>
+</section>
+<style>
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:18px;align-items:start}
+.board{position:relative;width:100%;max-width:500px;margin:14px auto 0}
+.cell{position:absolute;width:25%;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:polygon(24% -2%,76% -2%,102% 50%,76% 102%,24% 102%,-2% 50%)}
+.cell>.hx{position:absolute;inset:0;width:100%;height:100%}.hx polygon{fill:var(--soft);stroke:var(--soft);stroke-width:12;transition:fill .15s}
+.common{--rc:#ae792f}.rare{--rc:#dcdde4}.epic{--rc:#f5d010}.legendary{--rc:#4bf6e0}.mythic{--rc:#bda4ff}.event{--rc:#9eea6a}.cell .hx polygon{fill:var(--rc,var(--soft));stroke:var(--rc,var(--soft))}.hx .in{display:none}.cell.combo .hx polygon{fill:#fff;stroke:#fff}.cell.gift .hx polygon{fill:#ffd21f;stroke:#ffd21f}.cell.combo.gift .hx polygon{fill:#fff;stroke:#fff}.cell.combo .hx .in,.cell.gift .hx .in{display:block;fill:var(--rc);stroke:#000;stroke-width:5}.cell.gift .hx .in{stroke-width:3;transform:scale(1.09);transform-origin:50px 43.3px}.cell.combo.gift .hx .in{stroke:#ffd21f;stroke-width:6;transform:none}.cell.gift .hx{filter:drop-shadow(0 0 5px #ffd21f)}.cell.gift .pt{width:62%}.cell.combo .pt{width:54%}
+.cell:focus-visible{outline:0}.cell:focus-visible .hx polygon{stroke:#ff7a1f}
+.cell .pt{position:relative;width:68%;aspect-ratio:1}.cell small{position:relative;font-weight:700;font-size:clamp(11px,2.9vw,13px);line-height:1}.cell .n{color:var(--mute);font-size:15px}
+.cell .star{position:absolute;right:15%;top:7%;width:21%;fill:#ffd21f;stroke:#000;stroke-width:2.5}
+.seg{display:flex;background:var(--soft);padding:4px;gap:2px}.seg button{flex:1 0 auto;border:0;background:none;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--go);color:var(--goink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);background:var(--card);padding:0 14px;min-height:40px;font-weight:700;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bees{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;max-height:430px;overflow-y:auto;padding:3px}
+.bee{border:2px solid transparent;padding:6px 2px 8px;cursor:pointer;font-weight:700;font-size:13px;line-height:1.2;background:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bee svg{width:70px;height:70px}.bee[aria-pressed=true]{color:var(--gold)}.bee[aria-pressed=true] svg{filter:drop-shadow(0 0 0 #ffd21f) drop-shadow(2px 0 0 #ffd21f) drop-shadow(-2px 0 0 #ffd21f) drop-shadow(0 2px 0 #ffd21f) drop-shadow(0 -2px 0 #ffd21f)}.bees.gon .bee svg.pt{filter:drop-shadow(0 0 5px #ffd21f) drop-shadow(0 0 2px #ffd21f)}
+.gb{--star:inline;--wing:#ffd21f;--wingd:#c98a00;display:grid;filter:drop-shadow(0 0 6px #ffd21f) drop-shadow(0 0 2px #ffd21f)}.now{display:flex;align-items:center;gap:12px;background:var(--soft);padding:10px 14px}.now svg.pt{width:78px;height:78px;margin:-8px 0;flex:none}
+.step{display:inline-flex;align-items:center;background:var(--soft);padding:3px}.step button{width:42px;height:42px;border:0;background:var(--line);cursor:pointer;display:grid;place-items:center}.step input{width:54px;border:0;background:none;text-align:center;font-weight:800;font-size:1.1rem;padding:0;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{display:none}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:44px}.tog input{appearance:none;width:48px;height:28px;background:var(--line);margin:0;cursor:pointer;position:relative;transition:background .15s}.tog input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;background:#fff;transition:transform .15s}.tog input:checked{background:var(--go)}.tog input:checked::after{transform:translateX(20px);background:#000}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nums div{background:var(--soft);padding:12px 16px}.nums b{display:block;font:400 1.4rem 'Lilita One',Roboto,sans-serif}
+.verd{padding:16px;font:400 1.4rem 'Lilita One',Roboto,sans-serif;text-align:center}
+.combo-li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.combo-li:first-child{border:0}.faces{display:flex}.faces{gap:4px;margin-block:4px}.faces svg{width:36px;height:36px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:4px}details[open]>summary::after{transform:rotate(225deg)}
+::placeholder{color:var(--mute);opacity:.75}.f{width:100%;border:1px solid var(--line);background:var(--soft);padding:10px 14px;min-height:46px;font-size:16px}textarea.f{resize:vertical;line-height:1.55}
+label.l{display:block;font-weight:700}label.l .f{margin-top:6px;font-weight:500}
+@media(min-width:901px){.side{position:sticky;top:12px}}
+@media(max-width:900px){.build{grid-template-columns:minmax(0,1fr)}.side{order:-1}#bfilter{flex-wrap:nowrap;overflow-x:auto}#bfilter button{flex:none}.now svg.pt{width:58px;height:58px}.bees{display:flex;overflow-x:auto;max-height:none;scroll-snap-type:x proximity}.bee{flex:0 0 88px;scroll-snap-align:start}.build[data-side=stats] .bcard,.build[data-side=combos] .bcard{display:none}}
+</style>
+<section id="hive">
+ <div class="head"><h2>Your hive</h2><div class="row"><button class="btn" data-a="import">Paste a code</button><button class="btn main" data-a="savehive"><span class="acct">Save or share</span><span class="noacct">Copy hive code</span></button></div></div>
+ <div class="demo" data-demo><span>This is an example hive.</span><button class="btn" data-a="empty">Start empty</button></div>
+ <div class="build" id="build" data-side="bees">
+  <div class="card bcard">
+   <div class="head" style="margin:0"><div class="row"><b>Slots</b><span class="step" data-min="25" data-max="50"><button data-a="step:-1" aria-label="Fewer slots"><svg class="ic"><use href="#i-minus"/></svg></button><input id="owned" type="number" data-f="owned" aria-label="Slots you own"><button data-a="step:1" aria-label="More slots"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+   <div class="row"><button class="btn icon" data-a="undo" id="undo" aria-label="Undo"><svg class="ic"><use href="#i-undo"/></svg></button><button class="btn" data-a="clear">Clear</button></div></div>
+   <div class="board" id="board"></div>
+   <p class="mute" id="msg" aria-live="polite" style="text-align:center;margin-top:12px"></p>
+  </div>
+  <div class="card side stack">
+   <div class="seg" id="sideseg"><button data-a="side:bees">Bees</button><button data-a="side:stats">Stats</button><button data-a="side:combos">Combos</button></div>
+   <div id="s-bees" class="stack">
+    <div class="now" id="now"></div>
+    <div class="row"><input class="f" id="q" type="search" placeholder="Find a bee" aria-label="Find a bee" style="flex:1 1 130px;width:auto"><label class="tog"><input type="checkbox" id="gift" data-f="gift">Gifted</label></div>
+    <div class="chips" id="bfilter"></div>
+    <div class="bees" id="bees"></div>
+   </div>
+   <div id="s-stats" class="stack"></div>
+   <div id="s-combos"></div>
+  </div>
+ </div>
+</section>
+<style>
+.jarc{background:#ffd21f;color:#000;border:0;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(16px,4vw,44px);align-items:center;padding:clamp(18px,4vw,36px)}.jarc .mute{color:#3a3508}.jarc .goalpic{width:64px;height:64px;flex:none}
+#jar svg{display:block;width:100%;max-height:330px;overflow:visible}#nextup .huge{font:400 clamp(2.5rem,8vw,4.6rem)/1 'Lilita One',Roboto,sans-serif;margin-block:4px 8px;overflow-wrap:anywhere}
+.pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.pace .f{background:#000;color:#fff8e1;border:0}.pace label{font-size:.94rem}.jarc .btn{background:#000;border-color:#000;color:#ffd21f}
+@media(max-width:700px){.jarc{grid-template-columns:128px minmax(0,1fr);gap:12px}.pace{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.pace label:first-child{grid-column:1/-1}.jarc>.stack{display:contents}#nextup .goalpic{display:none}}
+.trail{position:relative;margin-top:8px}.trail>svg.way{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.goals{list-style:none;margin:0;padding:0;position:relative}
+.goals>li{position:relative;height:var(--h)}.stop{position:absolute;top:50%;left:var(--x);width:var(--w);aspect-ratio:1/.866;translate:-50% -50%;display:grid;place-items:center;z-index:2}.stop .hx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.stop .hx polygon{fill:#1c1a15;stroke:#5b5240;stroke-width:8}.stop.on .hx polygon{stroke:#ffd21f}.stop.ready .hx polygon{fill:#ffd21f;stroke:#ffd21f}.stop.ready .hx{filter:drop-shadow(0 0 14px #ffd21f)}.stop.past .hx polygon{fill:#3a3508;stroke:#ffd21f}.stop.past .goalpic{opacity:.75}.stop .goalpic{position:relative;width:70%;height:auto;aspect-ratio:1}
+.gcard{position:absolute;top:calc(50% - var(--ch,160px)/2);left:calc(var(--x) + var(--w)*.62);width:min(400px,100% - var(--x) - var(--w)*.62);padding:14px 18px;z-index:1}.gcard:has(details[open]){z-index:4;box-shadow:0 18px 40px #000a}.goals>li.flip .gcard{left:auto;width:min(400px,var(--x) - var(--w)*.62);right:calc(100% - var(--x) + var(--w)*.62)}.gcard b{font:400 1.25rem/1.15 'Lilita One',Roboto,sans-serif;display:block;overflow-wrap:anywhere}.gcard .ok{font-size:1.1rem}.gcard .row{margin-top:8px;gap:6px}
+.goalpic{display:block;object-fit:cover}.sp{display:block;aspect-ratio:1;background:url(gear.webp) 0 0/1200% 1100% no-repeat;flex:none}.mp{width:32px;height:32px}.mat .mp{width:24px;height:24px;margin:-2px 0}.rider{position:absolute;width:78px;height:78px;translate:-50% -50%;z-index:3;pointer-events:none}.rider>svg,.rider>img{width:100%;height:100%;object-fit:contain}.rider b{position:absolute;left:50%;top:92%;translate:-50% 0;background:#000;color:#ffd21f;padding:1px 9px;font:400 15px 'Lilita One',sans-serif}
+.fin{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;margin-top:34px;position:relative}@media(max-width:700px){.gcard{padding:12px 14px}.gcard .row{gap:4px}.gcard .btn{padding:0 12px}.gcard .btn.icon{width:40px;padding:0}}.fin svg{width:58px;height:58px;flex:none}
+.shelf{display:flex;flex-wrap:wrap;gap:12px}.shelf button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);padding:8px 16px 8px 8px;cursor:pointer;text-align:left;font-weight:700}.shelf .goalpic{width:46px;height:46px}#hgear{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#hgear button{padding:10px;justify-content:center}#hgear .goalpic{width:92px;height:92px}
+.ok{color:var(--go);font-weight:800}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;align-content:center}.steps a{color:var(--go);font-weight:700}.nopic{width:100%;aspect-ratio:1;box-shadow:inset -8px -8px 0 #0004}.empty{text-align:center;padding:30px 18px}.empty .pt{width:150px;height:auto}.empty .btn{margin-top:14px}.empty .row{justify-content:center}
+</style>
+<section id="road">
+ <div class="head"><h2>Your goals</h2><button class="btn main" data-a="addgoal"><svg class="ic"><use href="#i-plus"/></svg>Add goal</button></div>
+ <div class="demo" data-demo><span>These are example goals.</span><button class="btn" data-a="empty">Start empty</button></div>
+ <div class="card jarc"><div id="jar"></div><div class="stack"><div id="nextup"></div>
+  <div class="pace"><label class="l">Honey you have<input class="f" id="have" data-f="have" placeholder="2b"></label><label class="l">Honey per hour<input class="f" id="rate" data-f="rate" placeholder="500m"></label><label class="l">Hours a day<input class="f" id="hours" type="number" min="0.1" max="24" step="0.5" data-f="hours"></label></div></div></div>
+ <div class="trail" id="trail"><svg class="way" id="way" aria-hidden="true"></svg><ol class="goals" id="goals"></ol><div class="rider" id="rider"></div></div>
+ <div id="finish"></div><div id="shelf"></div>
+</section>
+<style>
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;align-items:start}.it{padding:0;display:block}.it .art2{display:grid;place-items:center;background:var(--k);height:168px}.it .art2 .goalpic{width:132px;height:132px;object-fit:contain}.it .inf{padding:12px 14px 14px}.it h3{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .price{font:400 1.05rem/1.4 'Lilita One',Roboto,sans-serif;color:var(--go)}.it .shop{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}.it .row{gap:6px;margin-top:10px}.it .btn{min-height:40px;padding:0 10px;flex:1}.nomat{min-height:36px;display:flex;align-items:center;color:var(--mute);opacity:.7}.it .ml p{font-size:.92rem;padding-bottom:6px}.it.own{outline:3px solid var(--go);outline-offset:-3px}
+@media(max-width:560px){.gear{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.it .art2{height:128px}.it .art2 .goalpic{width:100px;height:100px}.it .inf{padding:10px}.it h3{font-size:1.02rem}.it .row{flex-direction:column}.it .btn{width:100%;flex:none}}
+.ml>summary{min-height:36px;gap:8px}.ml>summary::after{content:none}.ml>summary::before{content:"";width:8px;height:8px;border:solid var(--go);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 3px 0 2px;flex:none}.ml[open]>summary::before{transform:rotate(45deg)}
+.cost{list-style:none;margin:0;padding:0;display:grid;gap:1px}.cost li,.cost button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:38px;font-size:.95rem;text-align:left}.cost li{border-top:1px solid var(--line)}.cost li:has(button){display:block}.cost button{width:100%;border:0;background:none;padding:0;cursor:pointer;color:inherit}.cost b{font:700 .95rem Roboto,sans-serif!important;text-align:right}.cost i{width:14px;height:14px;margin:auto;background:var(--m);box-shadow:inset -3px -3px 0 #0004,inset 2px 2px 0 #fff5}.cost img{width:32px;height:32px;object-fit:contain}.cost button[aria-pressed=true] span,.cost button[aria-pressed=true] b{text-decoration:line-through;opacity:.55}.cost button[aria-pressed=true] b::before{content:"✓ ";display:inline-block;color:var(--go);margin-right:4px}
+@media(max-width:560px){.when .of{display:none}.gr[aria-pressed=true] .ms{display:none}}.when .ok{font-weight:900;font-size:1.12rem;color:var(--go)}.when .mute{font-size:.85rem;white-space:nowrap;margin-left:4px}
+.mats{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.mat{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);padding:2px 8px 2px 6px;font-size:13px;font-weight:500;line-height:1.5}.mat img{width:22px;height:22px;object-fit:contain;flex:none}.mat i{width:11px;height:11px;flex:none;background:var(--m);box-shadow:inset -3px -3px 0 #0004,inset 2px 2px 0 #fff5}button.mat{cursor:pointer;min-height:32px}button.mat[aria-pressed=true]{background:var(--go);color:#000;border-color:var(--go)}button.mat[aria-pressed=true] span{text-decoration:line-through}
+.kind{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px}.kind:first-child{margin-top:4px}
+</style>
+<section id="gear">
+ <div class="head"><h2>Gear</h2><button class="btn" id="gpicl" data-a="pics" hidden>Add real pictures</button></div>
+ <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><b id="gown"></b><span class="mute">Tap “I have it” to tick gear off.</span></div><div class="bar" style="margin-top:10px"><i id="gbar" style="background:var(--go)"></i></div></div>
+ <div class="filters"><input class="f" id="gq" type="search" placeholder="Find gear, a shop or a material" aria-label="Find gear"><select class="f" id="gs" aria-label="Show"><option value="">All gear</option><option value="no">Still missing</option><option value="yes">I have it</option></select></div>
+ <div class="chips" id="gkinds" style="margin-bottom:14px"></div><div id="glist"></div>
+</section>
+<style>
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ask{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}.res{background:var(--deep);color:#000;border:0;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}.res .mute{color:#3a3508}.res .big{font-size:clamp(2.2rem,7vw,3.2rem)}.res>svg{width:120px;height:120px;margin-block:-12px}
+.waxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.wx{aspect-ratio:1;max-height:92px;width:100%;border:2px dashed var(--line);background:none;display:grid;place-items:center;font-weight:800;font-size:13px;padding:0}.wx.soft,.wx.hard,.wx.caustic{border-style:solid;cursor:pointer}.wx.soft{background:var(--white)}.wx.hard{background:var(--blue)}.wx.caustic{background:var(--red)}
+</style>
+<section id="calc">
+ <div class="head"><h2>Tools</h2><div class="seg" id="calcseg"><button data-a="go:bond">Bond</button><button data-a="go:slots">Hive slots</button><button data-a="go:wax">Wax lab</button></div></div>
+ <div class="calc" id="c-bond"><div class="card stack">
+  <div class="ask">Level now<span class="step" data-min="1" data-max="24"><button data-a="step:-1" aria-label="Lower"><svg class="ic"><use href="#i-minus"/></svg></button><input id="bfrom" type="number" data-f="bfrom" aria-label="Level now"><button data-a="step:1" aria-label="Higher"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+  <div class="ask">Level you want<span class="step" data-min="2" data-max="25"><button data-a="step:-1" aria-label="Lower"><svg class="ic"><use href="#i-minus"/></svg></button><input id="bto" type="number" data-f="bto" aria-label="Level you want"><button data-a="step:1" aria-label="Higher"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+  <div class="ask">Bees<span class="step" data-min="1" data-max="50"><button data-a="step:-1" aria-label="Fewer"><svg class="ic"><use href="#i-minus"/></svg></button><input id="nbees" type="number" data-f="bees" aria-label="Number of bees"><button data-a="step:1" aria-label="More"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+  <details><summary>Bond bonuses</summary><div class="stack"><label class="tog"><input type="checkbox" id="puppy" data-f="puppy">Gifted Puppy Bee (+20%)</label><div class="ask">Other bonus %<span class="step" data-min="0" data-max="50"><button data-a="step:-5" aria-label="Lower"><svg class="ic"><use href="#i-minus"/></svg></button><input id="bonus" type="number" data-f="bonus" aria-label="Other bonus percent"><button data-a="step:5" aria-label="Higher"><svg class="ic"><use href="#i-plus"/></svg></button></span></div></div></details>
+  <p class="mute">Regular Treats: 10 bond and 10k honey each.</p></div>
+  <div class="card res" id="bout"></div></div>
+ <div class="calc" id="c-slots"><div class="card stack">
+  <div class="ask">Slots now<span class="step" data-min="25" data-max="49"><button data-a="step:-1" aria-label="Fewer"><svg class="ic"><use href="#i-minus"/></svg></button><input id="sfrom" type="number" data-f="sfrom" aria-label="Slots now"><button data-a="step:1" aria-label="More"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+  <div class="ask">Slots you want<span class="step" data-min="26" data-max="50"><button data-a="step:-1" aria-label="Fewer"><svg class="ic"><use href="#i-minus"/></svg></button><input id="sto" type="number" data-f="sto" aria-label="Slots you want"><button data-a="step:1" aria-label="More"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+  <div id="slist" class="mute"></div></div>
+  <div class="card res" id="sout"></div></div>
+ <div class="calc" id="c-wax"><div class="card stack">
+  <b>Add up to 5 waxes</b><div class="chips"><button data-a="wax:soft">Soft 100%</button><button data-a="wax:hard">Hard 60%</button><button data-a="wax:caustic">Caustic 25%</button></div>
+  <div class="waxes" id="waxes"></div><p class="mute">Tap a wax to take it out. A missed Hard wax only wastes the slot. A missed Caustic wax destroys the Beequip.</p></div>
+  <div class="card res" id="wout"></div></div>
+</section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.post{padding:0;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;width:100%;transition:transform .15s}.post:hover{transform:translateY(-3px)}
+.art{height:178px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--soft)}.art .mini{height:158px;width:auto}.art .pt{width:140px;height:140px}.post>div:last-child{padding:14px 18px 16px;width:100%}.post b{font:400 1.15rem/1.2 'Lilita One',Roboto,sans-serif;overflow-wrap:anywhere}
+.by{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.92rem;color:var(--mute)}.by svg.pt{width:28px;height:28px;flex:none}.by .likes{margin-left:auto;display:flex;gap:4px;align-items:center;font-weight:800}.liked .ic,.ic.liked{fill:#f0604d;stroke:#f0604d}
+.mini polygon{fill:var(--hexbg);stroke:var(--hexbg);stroke-width:12}.mini .Red{fill:#d9594a;stroke:#d9594a}.mini .Blue{fill:#4f94ec;stroke:#4f94ec}.mini .Colorless{fill:#e5dfcb;stroke:#e5dfcb}
+.mini.full .common{fill:var(--rc);stroke:var(--rc)}.mini.full .rare{fill:var(--rc);stroke:var(--rc)}.mini.full .epic{fill:var(--rc);stroke:var(--rc)}.mini.full .legendary{fill:var(--rc);stroke:var(--rc)}.mini.full .mythic{fill:var(--rc);stroke:var(--rc)}.mini.full .event{fill:var(--rc);stroke:var(--rc)}.mini.full{width:100%;max-width:420px;display:block;margin:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.filters .f{background:var(--card);width:auto;}.filters input{flex:1 1 200px}
+@media(max-width:600px){.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:1/-1}.filters .f{width:100%}}.read{max-width:760px;margin-inline:auto}.text{font-size:1.06rem;line-height:1.65}.text>*+*{margin-top:14px}.text h3{margin-top:26px;font-size:1.35rem}.text ul{padding-left:22px;margin-bottom:0}.text li+li{margin-top:6px}.text p,.text li{overflow-wrap:anywhere}.inl{display:inline-flex;align-items:center;gap:3px;font-weight:800;vertical-align:bottom}.inl svg{width:26px;height:26px}
+.cover{height:220px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}.cover .pt{width:230px;height:230px}
+.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.prof>svg{width:124px;height:124px}.prof>div{flex:1 1 220px}.prof>.row{flex:none}
+.note{background:var(--soft);padding:14px 18px;margin-bottom:18px}
+</style>
+<section id="community">
+ <div class="head"><h2>Players</h2><div class="row"><div class="seg" id="comseg"><button data-a="com:hive">Hives</button><button data-a="com:guide">Guides</button></div><button class="btn main" id="comnew" data-a="comnew"></button></div></div>
+ <p class="note" id="comnote" hidden></p>
+ <div class="filters"><input class="f" id="comq" type="search" placeholder="Search" aria-label="Search posts"><select class="f" id="comf" aria-label="Filter"></select><select class="f" id="coms" aria-label="Sort"><option value="new">Newest</option><option value="top">Most liked</option></select></div>
+ <div class="grid" id="comlist"></div><p id="commore" style="text-align:center;margin-top:18px"><button class="btn" data-a="more">Show more</button></p>
+</section>
+<section id="post"></section>
+<section id="me"></section>
+<section id="write"><div class="read stack">
+ <button class="btn" data-a="go:community"><svg class="ic"><use href="#i-back"/></svg>Back</button><h2 id="wh">Write a guide</h2>
+ <div class="card stack"><label class="l">Title<input class="f" id="gt" data-d="title" maxlength="80" placeholder="How I got 35 bees in a week"></label>
+ <div class="two"><label class="l">Topic<select class="f" id="gtopic" data-d="topic"></select></label><label class="l">Cover bee<select class="f" id="gbee" data-d="bee"></select></label></div>
+ <label class="l">Attach one of your shared hives<select class="f" id="ghive" data-d="hive"></select></label>
+ <label class="l">Guide<textarea class="f" id="gb" data-d="body" rows="12" maxlength="6000" placeholder="Start with what the reader gets out of it."></textarea></label>
+ <div class="row"><button class="btn" data-a="ins:h">Heading</button><button class="btn" data-a="ins:l">List</button><button class="btn" data-a="ins:b">Cover bee in text</button></div></div>
+ <div class="card"><p class="mute" style="margin-bottom:10px">Preview</p><div class="text" id="gprev"></div></div>
+ <div class="row"><button class="btn main" data-a="pubguide" id="gpub">Publish guide</button><button class="btn" data-a="dropguide">Discard</button></div>
+</div></section>
+</main>
+<style>
+footer{color:var(--mute);font-size:.86rem;padding-block:10px 40px;text-align:center}footer details{max-width:760px;margin:auto}footer summary{justify-content:center}
+.logo svg{width:50px;height:50px;margin:-6px 0}dialog{border:0;padding:26px;width:min(460px,100vw - 32px);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#000a}dialog form>*+*{margin-top:16px}.pick{display:grid;gap:6px;max-height:min(300px,34vh);overflow-y:auto;align-content:start}.gr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--soft);padding:6px 12px 6px 8px;cursor:pointer}.gr .goalpic{width:52px;height:52px;grid-row:span 2}.gr b{font:400 1.1rem 'Lilita One',Roboto,sans-serif}.gr .price{font-weight:700;color:var(--gold)}.gr .ms{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;font-size:13px}.gr .mat{background:#0004}.gr[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-3px}.gtop{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}#dgp{background:var(--soft);display:grid;place-items:center;aspect-ratio:1}#dgp .goalpic{width:112px;height:112px}.gtop{min-height:132px;align-items:start}#dgm+.l:not([hidden]){margin-top:0}#dgm:not(:empty)+.l{margin-top:12px}#dgl2[hidden]{display:none}@media(max-width:480px){.gtop{grid-template-columns:92px minmax(0,1fr)}#dgp .goalpic{width:80px;height:80px}}@media(min-width:760px){.gr{grid-template-columns:52px minmax(0,190px) 76px minmax(0,1fr)}.gr .goalpic{grid-row:auto}.gr .ms{grid-column:auto}}dialog:has(.pick){width:min(820px,100vw - 20px);max-height:94vh}.pickb{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:210px;overflow-y:auto;padding:3px}.pickb label{cursor:pointer;background:var(--soft);display:grid;place-items:center;padding:4px;border:3px solid transparent}.pickb label:has(:checked){border-color:var(--go)}.pickb label:has(:focus-visible){outline:3px solid var(--gold)}.pickb input{position:absolute;opacity:0;pointer-events:none}.pickb svg,.pickb img{width:44px;height:44px;object-fit:cover}.err{color:var(--bad);font-weight:700}
+#toast{position:fixed;left:50%;bottom:100px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 22px;font-weight:700;z-index:50;max-width:calc(100vw - 32px);width:max-content}#toast:empty{display:none}
+/* every corner is square; only hive slots, goal stops and the backdrop are hexagons */
+.jarc .f{border:0}.jarc .btn,.res .btn,.hero .btn{background:#000;border-color:#000;color:#ffd21f}.hero .btn:not(.main){background:#fff;border-color:#fff;color:#000}
+.jarc :focus-visible,.res :focus-visible,.hero :focus-visible{outline-color:#000}
+@media(max-width:860px){.gcard .row{gap:4px}.gcard .btn{padding:0 12px}.gcard .btn.icon{width:40px;padding:0}}
+@media(max-width:430px){.gcard{padding:10px 10px}.gcard .btn{padding:0 9px}.gcard .btn.icon{width:36px}}
+</style>
+<footer><details><summary>About Honeyroad</summary><p>Fan-made and not affiliated with Roblox, Onett or other tool sites. Numbers come from community sources (bss-tools.com bond table, the Fandom wiki) and may change with game updates. Gear prices, materials and stats come from the Fandom wiki and bloxodes.com. Gear models are our own block versions, not the game’s pictures. Combo shapes come from bsswiki.com and outputlag.com, and only a selection is included. Bee faces come from Bee Swarm Simulator, taken from a bss-tools.com hive picture. Your goals and the hive you are editing stay in this browser. <span class="acct">Your profile, shared hives and guides can be seen by everyone who can open this page. Private hives can be seen only by you.</span></p></details></footer>
+<dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
+<div id="toast" role="status"></div>
+<script src="gear.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- game data (same numbers as the first version) ---------- */
+const BOND=[10,40,200,750,4e3,15e3,6e4,27e4,45e4,12e5,2e6,4e6,7e6,15e6,12e7,45e7,19e8,75e8,15e9,475e9,45e11,95e12,9e14,9e15];
+const SLOT=[3000000,7750000,14562500,24057292,37085938,54774609,78597363,110474899,152902986,209117953,283309237,380891931,508855908,676212647,894566712,1327768458,2375844017,4554611273,9296140310,20132877003,46154052716,111775127496,285456003884,767503162196,2169203229760];
+const UNIT={'':1,k:1e3,m:1e6,b:1e9,t:1e12,qd:1e15,qn:1e18,sx:1e21};
+const parse=s=>{const m=String(s).replace(/[,\s]/g,'').toLowerCase().match(/^(\d*\.?\d+)(k|m|b|t|qd|qn|sx)?$/);return m?m[1]*UNIT[m[2]||'']:NaN};
+const fmt=n=>{const u=Object.entries(UNIT).reverse().find(([,v])=>n>=v)||['',1];return +(n/u[1]).toFixed(2)+u[0]};
+const WAX={none:['',1,0],soft:['Soft',1,0],hard:['Hard',.6,0],caustic:['Caustic',.25,1]};
+const BEES={Colorless:'Basic,Bomber,Brave,Hasty,Looker,Stubborn,Commander,Demo,Exhausted,Honey,Shocked,Baby,Carpenter,Lion,Music,Fuzzy,Vector,Bear*,Digital*,Gummy*,Photon*,Puppy*,Tabby*,Windy*',Red:'Rad,Rascal,Fire,Rage,Riley,Demon,Shy,Precise,Spicy,Crimson*,Festive*',Blue:'Bumble,Cool,Bubble,Bucko,Frosty,Diamond,Ninja,Buoyant,Tadpole,Cobalt*,Vicious*'};
+const COLOR={},EVENT={};for(const c in BEES)for(const n of BEES[c].split(',')){const b=n.replace('*','');COLOR[b]=c;if(n!==b)EVENT[b]=1}
+const NAMES=Object.keys(COLOR); /* order is part of the hive code: only add new bees at the end */
+/* energy,speed,attack,pollen,seconds,honey,seconds (energy -1 = unlimited; Tabby at its starting values) */
+const STAT={};'Basic 20 14 1 10 4 80 4,Bomber 20 15.4 2 10 4 120 4,Brave 30 16.8 5 10 4 200 4,Bumble 50 10.5 1 18 4 80 4,Cool 20 14 2 10 3 120 4,Hasty 20 19.6 1 10 3 80 3,Looker 20 14 1 13 4 160 4,Rad 20 14 1 13 4 80 3,Rascal 20 16.1 3 10 4 80 4,Stubborn 20 11.9 2 10 4 80 3,Bubble 20 16.1 3 10 4 160 4,Bucko 30 15.4 5 17 4 80 3,Commander 30 14 4 15 4 80 4,Demo 20 16.8 3 10 4 200 4,Exhausted -1 10.5 1 10 4.6 240 4,Fire 25 11.2 4 10 4 80 4,Frosty 25 11.2 1 10 4 80 4,Honey 20 14 1 10 4 360 2,Rage 20 15.4 4 10 4 80 4,Riley 25 15.4 5 10 2 140 4,Shocked 20 19.6 2 10 4 80 2,Baby 15 10.5 0 10 5 80 5,Carpenter 25 11.2 4 10 3 120 4,Demon 20 10.5 8 35 4 60 4,Diamond 20 14 1 10 4 1000 4,Lion 60 19.6 9 20 4 160 2,Music 20 16.1 1 16 4 240 4,Ninja 20 21 4 10 2 80 3,Shy 40 18.2 2 10 2 320 4,Buoyant 60 14 3 15 5 150 3,Fuzzy 50 11.9 3 100 6 40 6,Precise 40 11.2 8 20 4 130 4,Spicy 20 14 5 14 4 200 2,Tadpole 10 11.2 .5 10 6 120 4,Vector 45.6 16.24 5 18 4 144 2.72,Bear 35 14 5 15 2 200 2,Cobalt 35 18.2 6 10 4 120 3,Crimson 35 18.2 6 10 4 120 3,Digital 20 11.9 1 10 4 80 4,Festive 20 16.1 1 40 4 150 1,Gummy 50 14 3 10 4 700 4,Photon -1 21 3 20 2 240 2,Puppy 40 16.1 2 25 4 280 4,Tabby 28 16.1 4 10 4 160 3,Vicious 50 17.5 8 10 4 80 4,Windy 20 19.6 3 10 3 180 2'.split(',').forEach(r=>{const [n,...v]=r.split(' ');STAT[n]=v.map(Number)});
+/* [bee, columns right, cells up] from the starting cell */
+const COMBOS=[
+ ['True Blue','+10% blue pollen, blue bomb pollen and blue field capacity','Diamond 0 0,Frosty 0 1,Cool 1 -.5,Bucko 1 .5,Ninja 2 0,Bubble 2 1'],
+ ['Normies','+10% pollen, +10% capacity','Hasty 0 0,Stubborn 0 1,Bomber 0 2,Bumble 0 3,Brave 0 4'],
+ ['Colors Of The World Unite','Red and Blue Pulse lob a Colorless Pulse','Crimson 0 0,Demo 1 -.5,Lion 1 .5,Cobalt 2 0'],
+ ['Emboldening Song','Melody grants +25% capacity','Buoyant 0 0,Bumble 0 1,Music 1 -.5'],
+ ['Red Buds','Blooms lob Red Boost','Riley 0 0,Rad 0 1,Shy 0 2'],
+ ['Red Team Go!','+15% red pollen','Rad 0 0,Rascal 1 -.5,Riley 2 0'],
+ ['Red Faction','See the in-game bee menu. Needs all gifted','Precise 0 0,Riley 0 1,Rad 1 1.5',true],
+ ['Getting Revenge','+15% white and red pollen, +5% instant conversion, −30% blue pollen','Precise 0 0,Vector 0 1,Bucko 1 .5'],
+ ['Bluems','Blooms lob Blue Boost','Basic 0 0,Cool 1 -.5,Shy 1 .5']
+].map(([name,bonus,shape,gifted])=>({name,bonus,gifted,shape:shape.split(',').map(p=>{const [b,x,y]=p.split(' ');return{b,x:+x,y:+y}})}));
+/* slots fill bottom row first, left to right; every other column sits half a cell higher */
+const POS=[...Array(50)].map((_,i)=>({x:i%5,y:Math.floor(i/5)+(i%2===(Math.floor(i/5)%2?0:1)?.5:0)}));
+const AT=Object.fromEntries(POS.map((p,i)=>[p.x+','+p.y,i]));
+
+/* ---------- block bees: faces.png holds one 148px face per bee in 152px steps, 8 to a row, in this order ---------- */
+const FACES='Basic Bomber Brave Bumble Cool Hasty Looker Rad Rascal Stubborn Bubble Bucko Commander Demo Exhausted Fire Frosty Honey Rage Riley Shocked Baby Carpenter Demon Diamond Lion Music Ninja Shy Buoyant Fuzzy Precise Spicy Tadpole Vector Bear Cobalt Crimson Digital Festive Photon Gummy Puppy Vicious Tabby Windy'.split(' ');
+const RARE={},RC={common:'#ae792f',rare:'#dcdde4',epic:'#f5d010',legendary:'#4bf6e0',mythic:'#bda4ff',event:'#9eea6a'};
+FACES.forEach((n,i)=>RARE[n]=i<1?'common':i<10?'rare':i<21?'epic':i<29?'legendary':i<35?'mythic':'event');
+/* real skins: head, middle, rear */
+const SKIN={};'Basic 1b2a35 e5cf38 1b2a35|Bomber f1f1f1 1b2a35 f1f1f1|Brave 9f9f9f f1f1f1 9f9f9f|Bumble 1b2a35 3b8ed1 1b2a35|Cool 3b5e9d 3b8ed1 3b5e9d|Hasty f1f1f1 e5cf38 f1f1f1|Looker 32be4e 1b2a35 32be4e|Rad f1f1f1 f3492d f1f1f1|Rascal 1b2a35 f3492d 1b2a35|Stubborn 1b2b36 fdffbc 1b2b36|Bubble afd7f6 3b8ed1 afd7f6|Bucko 1b2a35 3b8ed1 1b2a35|Commander 32be4e 1b2a35 32be4e|Demo 1b2a35 e5cf38 1b2a35|Exhausted 1b2a36 9f9f9f 1b2a36|Fire 9d2916 f3492d 9d2916|Frosty f1f1f1 3b8ed1 f1f1f1|Honey e5cf38 1b2a35 e5cf38|Rage ab4334 f4492d e7a669|Riley 1b2a35 f3492d 1b2a35|Shocked 1b2a35 f1f1f1 1b2a35|Baby f1f1f1 88dce8 1b2a35|Carpenter 966a55 ffc812 966a55|Demon 1b2a35 f3492d 1b2a35|Diamond afd7f6 f1f1f1 afd7f6|Lion e5b238 e5cf38 e5b238|Music 1b2a35 f1f1f1 1b2a35|Ninja 1b2a35 1b2a35 1b2a35|Shy 9f9f9f 9f9f9f 9f9f9f|Buoyant 1658bb 3fc1c3 b6b619|Fuzzy ab8062 ab8062 ab8062|Precise 450302 cb4144 840909|Spicy cf2013 2e0600 cf2013|Tadpole 45c496 2197a5 45c496|Vector b7bcc8 ffffff b7bcc8|Bear a05f41 232313 a05f41|Cobalt 0000ff ffffff 0000ff|Crimson ff0000 ffffff ff0000|Digital 717779 bab088 e7daaa|Festive ad2222 227d3d ad2222|Photon e7ff2c f1f1f1 e7ff2c|Gummy ff77f4 1aff6b ff77f4|Puppy ffe089 453529 ffe089|Vicious 0e141e 2f4e66 0e141e|Tabby f99d28 634927 f99d28|Windy f2ffff f2ffff f2ffff'.split('|').forEach(x=>{const [n,...c]=x.split(' ');SKIN[n]=c.map(v=>'#'+v)});
+/* One cube for every bee. F = front, back runs along (-21,-9.500). --wing and --star change it into a gifted one. */
+const CUBE=(()=>{const at=(x,y,t)=>[x-21*t,y-9.5*t],P=a=>'M'+a.map(p=>p.map(v=>+v.toFixed(2)).join(' ')).join('L')+'z',TL=[31,31],TR=[59,22.5],BL=[31,60],BR=[59,51.5];
+ const band=(a,b)=>[P([at(...TL,a),at(...TL,b),at(...BL,b),at(...BL,a)]),P([at(...TL,a),at(...TR,a),at(...TR,b),at(...TL,b)])];
+ const cuts=[0,.34,.68,1],W=(x,y,dx,dy)=>{const a=at(x,y,.22),b=at(x,y,.8);return[a,b,[b[0]+dx,b[1]+dy],[a[0]+dx,a[1]+dy]]},lw=W(31,42,-17,5.2),rw=W(59,33,17,-5.2),thick=w=>P([w[0],w[3],w[2],[w[2][0],w[2][1]+2],[w[3][0],w[3][1]+2],[w[0][0],w[0][1]+2]]);
+ return{front:P([TL,TR,BR,BL]),side:P([TL,at(...TL,1),at(...BL,1),BL]),top:P([TL,TR,at(...TR,1),at(...TL,1)]),bands:cuts.slice(0,3).map((c,k)=>band(c,cuts[k+1])),lw:P(lw),rw:P(rw),lt:thick(lw),rt:thick(rw),
+  rim:'M'+[at(...TL,1),TL,TR].map(p=>p.join(' ')).join('L')+'M'+TL.join(' ')+'L'+BL.join(' ')}})();
+const STARP='M0-10L2.900-3.500 10-3 4.600 1.700 6.200 8.500 0 4.800-6.200 8.500-4.600 1.700-10-3-2.900-3.500z';
+$('sprite').insertAdjacentHTML('beforeend',FACES.map((n,i)=>{const [h,m,b]=SKIN[n],col=[h,m,b],vb=`${i%8*152+2} ${Math.floor(i/8)*152+2} 148 148`,q=(d,x)=>`<path d="${d}" ${x}/>`;
+ return `<symbol id="g-${n}" viewBox="${vb}"><image href="faces.png" width="1216" height="912"/></symbol><symbol id="h-${n}" viewBox="${vb}"><image href="faces2.png" width="1216" height="912"/></symbol>
+ <symbol id="f-${n}" viewBox="0 0 64 64"><path d="M0 0h64v64H0z" fill="${h}"/><path d="M.8.8h62.400v62.400H.8z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.600"/><use href="#h-${n}" x="4" y="4" width="56" height="56"/></symbol>
+ <symbol id="b-${n}" viewBox="0 0 64 64"><g transform="translate(1.500 -4.500) scale(.915)" stroke-linejoin="miter">${q(CUBE.rt,'style="fill:var(--wingd,#4f7f8b)"')}${q(CUBE.rw,'style="fill:var(--wing,#a9d3dc)"')}
+ ${CUBE.bands.map(([sd,tp],k)=>q(sd,`fill="${col[k]}" stroke="${col[k]}" stroke-width=".35"`)+q(tp,`fill="${col[k]}" stroke="${col[k]}" stroke-width=".35"`)).join('')}${q(CUBE.side,'fill="#000" fill-opacity=".27"')}${q(CUBE.top,'fill="#fff" fill-opacity=".2"')}
+ ${q(CUBE.front,`fill="${h}"`)}<g transform="matrix(.1778 -.054 0 .1840 31.850 31.600)"><use href="#h-${n}" width="148" height="148"/></g>${q(CUBE.rim,'fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"')}
+ <g style="display:var(--star,none)" fill="#ffd21f" stroke="#000" stroke-width="1.200"><path d="${STARP}" transform="matrix(.62 .28 0 .72 20.500 49)"/><path d="${STARP}" transform="matrix(.68 -.206 -.5 -.226 34.500 21.900)"/></g>
+ ${q(CUBE.lt,'style="fill:var(--wingd,#4f7f8b)"')}${q(CUBE.lw,'style="fill:var(--wing,#a9d3dc)" fill-opacity=".9"')}</g></symbol>`}).join(''));
+
+/* ---------- state ---------- */
+const blank=()=>Array(50).fill(null);
+let goals=[],won=[],mine={},pack={},tab='home',hive=blank(),past=[],demo=false,draft=null;
+let f={owned:50,pick:'Buoyant',gift:false,have:'0',rate:'500m',hours:3,bfrom:1,bto:15,bees:1,puppy:false,bonus:0,sfrom:25,sto:30,w1:'none',w2:'none',w3:'none',w4:'none',w5:'none'};
+let view={n:'home'},side='bees',bf='All',com={kind:'hive',max:12},rolled='';
+const state=()=>({goals,won,mine,tab,hive,f,demo,draft});
+const save=()=>{try{localStorage.setItem('honeyroad',JSON.stringify(state()))}catch(e){}};
+const own=()=>Math.min(50,Math.max(25,Math.floor(+f.owned)||25));
+const face=(n,c='pt')=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true"><use href="#f-${COLOR[n]?n:'Basic'}"/></svg>`;
+const block=(n,c='pt')=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-${COLOR[n]?n:'Basic'}"/></svg>`;
+const mascot=(c='pt')=>block('Basic',c);
+const HX='<svg class="hx" viewBox="0 0 100 86.6" aria-hidden="true"><polygon points="29,7 71,7 92,43.3 71,79.6 29,79.6 8,43.3"/><polygon class="in" points="32,12.500 68,12.500 86,43.3 68,74.100 32,74.100 14,43.3"/></svg>';
+const exact=n=>{const u=Object.entries(UNIT).reverse().find(([,v])=>n>=v)||['',1];return +(n/u[1]).toFixed(6)+u[0]};
+let tt;function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3200)}
+
+/* ---------- hive logic ---------- */
+const spots=(c,o)=>POS.map(p=>c.shape.map(q=>({i:AT[(p.x+q.x)+','+(p.y+q.y)],b:q.b}))).filter(s=>s.every(q=>q.i!==undefined&&q.i<o));
+const fits=(h,c,q)=>h[q.i]&&h[q.i][0]===q.b&&(!c.gifted||h[q.i][1]);
+function active(h,o){const used=new Set(),on=[];for(const c of COMBOS){const s=spots(c,o).find(s=>s.every(q=>fits(h,c,q)&&!used.has(q.i)));if(s){s.forEach(q=>used.add(q.i));on.push(c)}}return{used,on}}
+function coach(h,o){const {used,on}=active(h,o);return COMBOS.map(c=>{if(on.includes(c))return{c,cost:0};let best;for(const s of spots(c,o)){if(s.some(q=>used.has(q.i)))continue;
+  if(s.some(q=>EVENT[q.b]&&used.has(h.findIndex(x=>x&&x[0]===q.b))))continue;
+  const miss=s.filter(q=>!fits(h,c,q)),score=miss.length*100+miss.filter(q=>h[q.i]).length;if(!best||score<best.score)best={c,s,score,cost:miss.length}}return best||{c,cost:99}}).sort((a,b)=>a.cost-b.cost)}
+function put(h,i,b,g){if(EVENT[b])h.forEach((x,j)=>{if(x&&x[0]===b&&j!==i)h[j]=null});h[i]=[b,g]}
+function stats(h,o){const list=h.slice(0,o).filter(Boolean),bees=list.map(x=>x[0]),k=bees.length,sum=g=>bees.reduce((a,n)=>a+g(STAT[n]),0),num=x=>(+x.toFixed(1)).toLocaleString('en-US');
+ const top=bees.reduce((a,n)=>!a||STAT[n][2]>STAT[a][2]?n:a,''),share={Red:0,Blue:0,Colorless:0};bees.forEach(n=>share[COLOR[n]]++);
+ const key=['Red','Blue','Colorless'].filter(c=>k&&share[c]/k>=.25).join('+');
+ const [label,bg]={'Red':['Red','#d9513f'],'Blue':['Blue','#2f72cc'],'Colorless':['White','#efe9d8'],'Blue+Colorless':['Cyan','#7fdde8'],'Red+Blue':['Purple','#8250b8'],'Red+Colorless':['Pink','#f6a6c8'],'Red+Blue+Colorless':['Mixed','linear-gradient(90deg,#c9432f,#8250b8,#2b68b8)']}[key]||['Empty','#2a2720'];
+ return{k,share,label,bg,ink:/White|Cyan|Pink/.test(label)?'#11302a':k?'#fff':'inherit',gifted:list.filter(x=>x[1]).length,
+  rows:[['Pollen per second',num(sum(v=>v[3]/v[4]))],['Honey made per second',num(sum(v=>v[5]/v[6]))],['Total attack',num(sum(v=>v[2]))],['Average speed',k?num(sum(v=>v[1])/k):'0'],['Average attack',k?num(sum(v=>v[2])/k):'0'],['Strongest',top?top+' ('+STAT[top][2]+')':'None'],['Total energy',num(sum(v=>Math.max(0,v[0])))+(bees.some(n=>STAT[n][0]<0)?' + unlimited':'')]]}}
+/* share code: HR1:<slots>:<one letter per slot, _ empty, * after a gifted bee> */
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+const encode=(h,o)=>'HR1:'+o+':'+h.slice(0,o).map(x=>x?AB[NAMES.indexOf(x[0])]+(x[1]?'*':''):'_').join('').replace(/_+$/,'');
+function decode(s){const m=String(s).trim().match(/^HR1:(\d\d):([A-Za-z0-9_*]*)$/);if(!m||m[1]<25||m[1]>50)return null;const h=blank(),t=m[2].match(/[A-Za-z0-9_]\*?/g)||[];if(t.length>+m[1])return null;
+ for(let i=0;i<t.length;i++){if(t[i][0]==='_')continue;const n=NAMES[AB.indexOf(t[i][0])];if(!n)return null;put(h,i,n,t[i].length>1)}return{h,o:+m[1]}}
+function make(o,combos,fill){const h=blank();for(const n of combos){const r=coach(h,o).find(r=>r.c.name===n);if(r&&r.s)r.s.forEach(q=>put(h,q.i,q.b,!!r.c.gifted))}let k=0;for(let i=0;i<o;i++)if(!h[i])put(h,i,fill[k++%fill.length],k%4===0);return encode(h,o)}
+function mini(d,full){const rows=Math.ceil(d.o/5),H=(rows+.5)*86.6;return `<svg class="mini${full?' full':''}" viewBox="0 0 400 ${H}" role="img" aria-label="Hive with ${d.h.filter(Boolean).length} bees">${d.h.slice(0,d.o).map((x,i)=>{const X=POS[i].x*75,Y=H-(POS[i].y+1)*86.6;return `<g transform="translate(${X} ${Y})"><polygon class="${x?full?RARE[x[0]]:COLOR[x[0]]:''}" ${x&&x[1]&&full?'style="fill:#ffd21f;stroke:#ffd21f"':''} points="29,7 71,7 92,43.3 71,79.6 29,79.6 8,43.3"/>${full&&x&&x[1]?`<polygon class="${RARE[x[0]]}" points="32,12.500 68,12.500 86,43.3 68,74.100 32,74.100 14,43.3" style="stroke:#000;stroke-width:3;transform:scale(1.09);transform-origin:50px 43.3px"/>`:''}${full&&x?`<use href="#g-${x[0]}" x="17" y="10" width="66" height="66"/>${x[1]?'<path transform="translate(67 2) scale(.62)" d="M16 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd21f" stroke="#000" stroke-width="2.5"/>':''}`:''}</g>`}).join('')}</svg>`}
+
+/* ---------- hive view ---------- */
+function remember(){past.push(JSON.stringify([hive,f.owned]));if(past.length>40)past.shift();touched()}
+function touched(){demo=false}
+function drawHive(){const o=own(),rows=Math.ceil(o/5),{used,on}=active(hive,o),fo=document.activeElement?.dataset?.slot;
+ $('board').style.aspectRatio='4/'+(rows+.5)*.866;
+ $('board').innerHTML=hive.slice(0,o).map((x,i)=>`<button class="cell ${x?RARE[x[0]]:''}${used.has(i)?' combo':''}${x&&x[1]?' gift':''}" data-a="slot:${i}" data-slot="${i}" style="left:${POS[i].x*18.75}%;top:${(rows-.5-POS[i].y)/(rows+.5)*100}%;height:${100/(rows+.5)}%" ${x?`title="${x[0]} Bee${x[1]?', gifted':''}"`:''} aria-label="Slot ${i+1}: ${x?x[0]+(x[1]?' gifted':''):'empty'}">${HX}${x?`<svg class="pt" viewBox="0 0 148 148" aria-hidden="true"><use href="#g-${x[0]}"/></svg>`+(x[1]?'<svg class="star" viewBox="0 0 32 32"><path d="M16 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></svg>':''):`<small class="n">${i+1}</small>`}</button>`).join('');
+ if(fo)document.querySelector(`[data-slot="${fo}"]`)?.focus();
+ $('undo').disabled=!past.length;$('build').dataset.side=side;for(const s of ['bees','stats','combos'])$('s-'+s).hidden=side!==s;press('sideseg','side:'+side);
+ const n=f.pick;$('now').innerHTML=n==='Eraser'?`<b>Eraser</b><span class="mute">Tap a slot to empty it.</span>`:`<span class="${f.gift?'gb':''}">${block(n)}</span>`+`<div style="flex:1"><b>${f.gift?'Gifted ':''}${n} Bee</b><div class="mute">Tap a slot to place it, tap again to remove.</div></div>`;
+ drawBees();
+ const s=stats(hive,o),tile=([l,v])=>`<div><span class="mute">${l}</span><b>${esc(v)}</b></div>`;
+ $('s-stats').innerHTML=`<div class="verd" style="background:${s.bg};color:${s.ink}">${s.k?s.label+' hive':'Add bees to see your colour'}</div>${colorBar(s)}<p class="mute">${s.k} of ${o} bees · ${s.share.Red} red · ${s.share.Blue} blue · ${s.share.Colorless} white · ${s.gifted} gifted</p><div class="nums">${s.rows.slice(0,4).map(tile).join('')}</div><details ${more?'open':''} id="mst"><summary>More stats</summary><div class="nums">${s.rows.slice(4).map(tile).join('')}</div></details><p class="mute">Base stats only. Levels, gifted bonuses, mutations, Beequips and buffs come on top in the game. A colour counts from 25% of your bees.</p>`;
+ $('mst').ontoggle=e=>more=e.target.open;
+ $('s-combos').innerHTML=coach(hive,o).map(({c,cost})=>`<div class="combo-li"><div><b>${c.name}</b><div class="faces" title="${c.shape.map(q=>q.b).join(', ')}">${c.shape.map(q=>face(q.b)).join('')}</div><div class="mute">${c.bonus}</div></div>${!cost?'<span class="ok">Active</span>':cost===99?'<span class="mute">No room</span>':`<button class="btn" data-a="combo:${COMBOS.indexOf(c)}">Place ${cost}</button>`}</div>`).join('')+'<p class="mute">Place puts a combo where it changes the fewest slots and breaks none you have.</p>';
+}
+let more=false;
+const colorBar=s=>`<div class="bar">${[['Red','#f0705d'],['Blue','#4f94ec'],['Colorless','#d8cfb4']].map(([c,x])=>`<i style="width:${s.k?s.share[c]/s.k*100:0}%;background:${x}"></i>`).join('')}</div>`;
+function press(id,a){all('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))}
+let beeKey='';
+function drawBees(){const q=$('q').value.trim().toLowerCase(),key=[q,bf].join('|');
+ if(key!==beeKey){beeKey=key;const F=[['All','All'],['Red','Red'],['Blue','Blue'],['Colorless','White'],['Event','Event']];
+  $('bfilter').innerHTML=F.map(([v,l])=>`<button data-a="bf:${v}" aria-pressed="${bf===v}">${l}</button>`).join('');
+  const l=NAMES.filter(n=>(bf==='All'||COLOR[n]===bf||bf==='Event'&&EVENT[n])&&n.toLowerCase().includes(q));
+  $('bees').innerHTML=(q?'':`<button class="bee" data-a="pick:Eraser"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"><path d="M14 38l20-20 14 14-16 16H22zM25 27l14 14"/></svg>Eraser</button>`)+l.map(n=>`<button class="bee" data-a="pick:${n}"><svg class="pt" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0z" fill="${RC[RARE[n]]}"/><use href="#g-${n}" x="3" y="3" width="58" height="58"/></svg>${n}</button>`).join('')||'<p class="mute">No bee with that name.</p>'}
+ $('bees').classList.toggle('gon',!!f.gift);all('#bees .bee').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==='pick:'+f.pick))}
+
+/* ---------- goals ---------- */
+const ITEMS={},KINDS={},KCOL={tool:'#2f5d8a',bag:'#80601c',mask:'#6a4192',guard:'#8f3d30',belt:'#8f4169',boots:'#3f7046',glide:'#2f7a80',spray:'#33609c',plant:'#4d7a30',amulet:'#5b5240'};
+const key=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+{let t;for(const l of GEAR_TEXT.trim().split('\n')){if(l[0]==='#'){const [k,...n]=l.slice(1).split(' ');t=k;KINDS[k]=n.join(' ');continue}const [n,c,shop,m,st]=l.split('|');ITEMS[n]={t,cost:parse(c)||0,shop,stats:st,mats:m?m.split(', ').map(x=>[+x.split(' ')[0],x.slice(x.indexOf(' ')+1)]):[]}}
+ KINDS.amulet='Amulets';for(const n of PICTURES.filter(n=>/ Amulet$/.test(n)))ITEMS[n]={t:'amulet',cost:0,shop:'',stats:'',mats:[]};}
+/* Block models are drawn from the same angle as the bees: every box shows its front, left side and top. */
+const PX=(x,y,z)=>[x*.982-z*.737,-x*.298-z*.333-y*1.017],poly=(ps,c,o='')=>`<path d="M${ps.map(p=>PX(...p).map(v=>v.toFixed(2)).join(' ')).join('L')}z" fill="${c}" ${o}/>`;
+const boxSvg=([x,y,z,w,h,d,c],o='')=>{const X=x+w,Y=y+h,Z=z+d,e=c.length>7?'':`stroke="${c}" stroke-width=".12"`;return poly([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],c,e)+poly([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],'#000','fill-opacity=".3"')+poly([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],c,e)+poly([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],'#fff','fill-opacity=".28"')+poly([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c,e+o)};
+const model=(n,c='goalpic')=>{const i=PICTURES.indexOf(n);return `<span class="${c} sp" data-pic="${esc(n)}" style="background-position:${i%12/11*100}% ${Math.floor(i/12)/10*100}%"></span>`};
+const picId=n=>{const v=pack[key(n)];return /^[\w-]{8,64}$/.test(v||'')?v:''};
+const itemArt=n=>picId(n)?`<img class="goalpic" data-item="${esc(n)}" src="/_blob/${picId(n)}" alt="">`:model(n);
+const OLD={slot:'slot',treat:'treat',egg:'egg',jar:'Jar',mask:'Helmet',bag:'Backpack',tool:'Golden Rake',boots:'Basic Boots'};
+/* what a typed goal name stands for */
+function match(t){const k=key(t);if(!k)return null;const sl=t.match(/slot\s*(\d+)/i);if(sl&&sl[1]>25&&sl[1]<51)return{name:'Hive slot '+sl[1],pic:'slot',c:SLOT[sl[1]-26]};
+ const it=Object.keys(ITEMS).filter(n=>k.includes(key(n))||key(n)==='the'+k).sort((a,b)=>b.length-a.length)[0];if(it&&!(key(it).length<5&&key(it)!==k))return{name:it,pic:it,c:ITEMS[it].cost};
+ const b=NAMES.find(n=>k===key(n)||k.includes(key(n)+'bee'));return b?{name:b+' Bee',pic:b,c:0}:null}
+const picOfGoal=g=>/^data:image\/png;base64,/.test(g.img||'')?g.img:ITEMS[g.pic]||OLD[g.pic]||COLOR[g.pic]?g.pic:match(g.name)?.pic||(/level|bond|treat/i.test(g.name)?'treat':/egg/i.test(g.name)?'egg':'jar');
+const gart=k=>k.startsWith('data:')?`<img class="goalpic" src="${esc(k)}" alt="">`:ITEMS[k]?itemArt(k):OLD[k]?model(OLD[k]):block(k,'goalpic');
+const matsOf=g=>ITEMS[g.img?g.pic:picOfGoal(g)]?.mats||[];
+const costList=(cost,mats,goal,got)=>`<ul class="cost">${cost?`<li>${model('Jar','mp')}<span>Honey</span><b>${fmt(cost)}</b></li>`:''}${mats.map(([n,m],j)=>{const x=`${matArt(m)}<span>${m}</span><b>${many(n)}</b>`;return `<li style="--m:${MAT[m]||'#999'}">${goal===undefined?x:`<button data-a="mat:${goal}:${j}" aria-pressed="${!!got?.[j]}" aria-label="${many(n)} ${m}, ${got?.[j]?'collected':'not collected yet'}">${x}</button>`}</li>`}).join('')}</ul>`;
+const many=n=>n.toLocaleString('en-US'),matArt=m=>picId(m)?`<img src="/_blob/${picId(m)}" data-mat="${m}" alt="">`:model('~'+m,'mp'),chip=([n,m],x='')=>`<span class="mat" style="--m:${MAT[m]||'#999'}"${x}>${matArt(m)}<span>${many(n)} ${m}</span></span>`;
+const price=n=>ITEMS[n].cost?fmt(ITEMS[n].cost):/^(Scooper|Pouch)$/.test(n)?'Free':'Not sold for honey';
+
+const hoursOf=x=>{const n=Math.ceil(x*10)/10;return fmt(n)+(n===1?' hour':' hours')+' of farming'};
+function eta(hrs,h){if(hrs<=0)return['Ready now','',0];const days=Math.ceil(hrs/h);if(days>3650)return['over 10 years',hoursOf(hrs),-1];const d=new Date();d.setDate(d.getDate()+days-1);return[d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),hoursOf(hrs),days-1]}
+function pace(){const have=parse(f.have),rate=parse(f.rate),h=+f.hours;return{have,rate,h,ok:have>=0&&rate>0&&h>0&&h<=24}}
+/* the jar is built from the same blocks: honey rises inside clear walls, the lid and drips sit on top */
+function jarArt(p,pct){const h=.5+13*p,[lx,ly]=PX(3.500,10,1.200),b=(...a)=>boxSvg(a),gl=(ps,o)=>poly(ps,'#fff',`fill-opacity="${o}"`),edge=(a,b,w=.45)=>{const p=PX(...a),q=PX(...b);return `<path d="M${p}L${q}" stroke="#fff" stroke-width="${w}" stroke-opacity=".85"/>`};
+ const bub=[[4,.12],[10.500,.3],[6,.55],[12,.72],[3.500,.86]].filter(([,y])=>y<1&&h>2).map(([x,y])=>b(x,h*y,1.900,1.100,1.100,.1,'#ffc94a')).join('');
+ return `<svg viewBox="-15.500 -37 34 39.500" role="img" aria-label="${pct}% of the next goal">${poly([[-1,0,3],[17,0,-2.500],[19,0,13],[1,0,18]],'#000','fill-opacity=".18"')}
+ ${gl([[14.500,0,1.500],[14.500,15,1.500],[14.500,15,14.500],[14.500,0,14.500]],.25)}${gl([[1.500,0,14.500],[14.500,0,14.500],[14.500,15,14.500],[1.500,15,14.500]],.35)}
+ ${poly([[1.800,.3,1.800],[1.800,.3+h,1.800],[1.800,.3+h,14.200],[1.800,.3,14.200]],'#e07f00')}${poly([[1.800,.3,1.800],[14.200,.3,1.800],[14.200,.3+h,1.800],[1.800,.3+h,1.800]],'#f99a00')}${poly([[1.800,.3+h,1.800],[14.200,.3+h,1.800],[14.200,.3+h,14.200],[1.800,.3+h,14.200]],'#ffe07a')}${bub}
+ ${gl([[1.500,0,1.500],[1.500,15,1.500],[1.500,15,14.500],[1.500,0,14.500]],.1)}${gl([[1.500,0,1.500],[14.500,0,1.500],[14.500,15,1.500],[1.500,15,1.500]],.1)}${gl([[2.300,1,1.500],[3.600,1,1.500],[3.600,14,1.500],[2.300,14,1.500]],.5)}
+ ${edge([1.500,0,1.500],[14.500,0,1.500])}${edge([1.500,0,1.500],[1.500,15,1.500])}${edge([14.500,0,1.500],[14.500,15,1.500])}${edge([1.500,0,1.500],[1.500,0,14.500])}${edge([1.500,0,14.500],[1.500,15,14.500])}
+ ${b(4.200,11.800,1,1.800,3.200,.5,'#ffb21a')}${b(8,12.900,1,1.500,2.100,.5,'#ffb21a')}${b(11.300,10.900,1,1.900,4.100,.5,'#ffb21a')}
+ ${b(3.500,3.300,1,9,6.200,.5,'#17140a')}<g transform="matrix(.982 -.298 0 1.017 ${lx} ${ly})"><text x="4.500" y="5.300" text-anchor="middle" font-family="Lilita One,Roboto,sans-serif" font-size="${pct>99?4.300:4.900}" fill="#ffd21f">${pct}%</text></g>
+ ${b(.6,15,.6,14.800,1.300,14.800,'#ffb21a')}${b(1,16.300,1,14,2.600,14,'#8a5a34')}${b(2.500,18.900,2.500,11,1,11,'#a8743f')}
+ <use href="#b-${me()?beeOf(me()):'Basic'}" x="-5.500" y="-38.500" width="13.500" height="13.500"/></svg>`}
+let route=[],stops=[];
+const opened=new WeakSet();
+function drawRoad(){const {have,rate,h,ok}=pace(),H=have>=0?have:0,past=won.slice(-2),off=won.length-past.length;let total=0;route=past.map(()=>1);
+ const passed=past.map((g,i)=>`<li><div class="stop past">${HX}${gart(picOfGoal(g))}</div><div class="card gcard"><b>${esc(g.name)}</b><div class="mute">Reached ${new Date(g.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div><div class="row"><button class="btn" data-a="back:${off+i}">Put back</button></div></div></li>`).join('');
+ $('goals').innerHTML=passed+goals.map((g,i)=>{const p=Math.max(0,Math.min(1,(H-total)/g.cost));total+=g.cost;route.push(p);const [d,t]=ok?eta((total-have)/rate,h):['Check your pace',''],ready=p>=1;
+  return `<li><div class="stop ${ready?'ready':p>0||!i?'on':''}">${HX}${gart(picOfGoal(g))}</div><div class="card gcard"><b>${esc(g.name)}</b><div class="when"><span class="ok">${(t||d).replace(' of farming','<span class="of"> of farming</span>')}</span>${t&&ok?` <span class="mute">${d}</span>`:''}</div><details class="ml" data-goal="${i}"${opened.has(g)?' open':''}><summary>Materials:</summary>${costList(g.cost,matsOf(g),i,g.got)}</details><div class="row"><button class="btn ${ready?'main':''}" data-a="got:${i}">Got it</button><button class="btn icon" data-a="up:${i}" aria-label="Move ${esc(g.name)} earlier" ${i?'':'disabled'}>${ic('up')}</button><button class="btn icon" data-a="down:${i}" aria-label="Move ${esc(g.name)} later" ${i<goals.length-1?'':'disabled'}>${ic('down')}</button><button class="btn icon" data-a="done:${i}" aria-label="Remove ${esc(g.name)}">${ic('x')}</button></div></div></li>`}).join('');
+ $('trail').hidden=!route.length;
+ const g=goals[0],p0=g?Math.max(0,Math.min(1,H/g.cost)):0,pct=Math.floor(p0*100);$('jar').innerHTML=jarArt(p0,pct);
+ if(!g)$('nextup').innerHTML='<div class="huge">No goals yet</div><p>Add one to see the day you can afford it.</p>';
+ else if(!ok)$('nextup').innerHTML='<div class="huge">Check your pace</div><p>Honey is a number like 500m, and hours are between 0 and 24.</p>';
+ else{const [d,t,n]=eta((g.cost-have)/rate,h);$('nextup').innerHTML=`<div class="row" style="flex-wrap:nowrap;gap:14px">${gart(picOfGoal(g))}<div><p class="mute">Next up</p><b style="overflow-wrap:anywhere">${esc(g.name)}</b></div></div><div class="huge">${have>=g.cost?'Ready':n<0?'10+ years':n===0?'Today':n===1?'Tomorrow':n+' days'}</div><p>${have>=g.cost?'You have enough honey for it.':`${n>1?d+' · ':''}${fmt(g.cost-have)} honey left, ${t}`}</p>`}
+ const hrs=Math.max(0,total-H)/rate,sv=(hrs-hrs/1.25)/h;
+ $('finish').innerHTML=goals.length&&ok?`<div class="fin"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 60V6" stroke="#fff" stroke-width="5"/><path d="M16 8h42v26H16z" fill="#ffd21f"/><path d="M16 8h14v13H16zM30 21h14v13H30zM44 8h14v13H44z" fill="#000"/></svg><div><b>${hrs>0?'All done '+eta(hrs,h)[0].replace(/^over/,'in over'):'You can afford everything'}</b><p class="mute">${fmt(total)} honey in total${hrs>0?`. Farm 25% faster to finish ${sv<1?'less than a day':Math.round(sv)+(Math.round(sv)===1?' day':' days')} sooner.`:''}</p></div></div>`:'';
+ const old=won.slice(0,off);$('shelf').innerHTML=old.length?`<div class="block"><div class="head"><h3>Reached before</h3><span class="mute">Tap one to put it back</span></div><div class="shelf">${old.map((g,i)=>`<button data-a="back:${i}">${gart(picOfGoal(g))}<span>${esc(g.name)}<br><span class="mute">${new Date(g.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></span></button>`).reverse().join('')}</div></div>`:'';
+ layWay(true)}
+/* The road is a list of straight pieces. The bee sits at the share of honey saved between two stops, and walks there from wherever it was. */
+let wayW=0,riderAt=0,ride=0,line=[],lens=[];
+const spotAt=L=>{for(let i=0;i<lens.length;i++){if(L<=lens[i]||i===lens.length-1){const t=Math.min(1,L/lens[i]),a=line[i],b=line[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}L-=lens[i]}return line[0]||[0,0]};
+function putBee(L){riderAt=L;const [x,y]=spotAt(L),r=$('rider');r.style.left=x+'px';r.style.top=y+'px';$('gone')?.setAttribute('stroke-dasharray',L+' 99999')}
+function layWay(fresh){const w=$('trail').clientWidth;if(!w||!route.length||(!fresh&&w===wayW))return;const moved=w!==wayW;wayW=w;
+ const small=w<860,base=small?200:226,lead=small?70:90,hw=small?88:140,n=route.length,xs=route.map((_,i)=>small?(i%2?w*.19:w*.13)+14:w*(i%2?.6:.4)),lis=[...$('goals').children];
+ lis.forEach((li,i)=>{li.style.setProperty('--x',xs[i]+'px');li.style.setProperty('--w',hw+'px');li.classList.toggle('flip',!small&&i%2===0)});
+ const hs=lis.map(li=>{const c=li.querySelector('.gcard'),l=c.querySelector('.ml[open] .cost'),x=c.offsetHeight-(l?l.offsetHeight:0);li.style.setProperty('--ch',x+'px');return Math.max(base,x+34)});let yy=lead;const ys=hs.map(h=>(yy+=h)-h/2);lis.forEach((li,i)=>li.style.setProperty('--h',hs[i]+'px'));$('goals').style.paddingTop=lead+'px';tail();
+ const pts=[[small?xs[0]:w/2,-10],...xs.map((x,i)=>[x,ys[i]]),[small?xs[n-1]:w/2,yy+10]];
+ const m=hw*.433+4;line=[pts[0]];const seg=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=line.length-1;line.push([a[0],a[1]+(i===1?26:m)],[b[0],b[1]-(i===pts.length-1?26:m)],b);seg.push(k)}
+ lens=line.slice(1).map((b,i)=>Math.hypot(b[0]-line[i][0],b[1]-line[i][1]));
+ const sum=(a,b)=>lens.slice(a,b).reduce((x,y)=>x+y,0),k=route.findIndex(p=>p<1),i=k<0?n:k,start=sum(0,seg[i]),len=sum(seg[i],seg[i]+3),lo=i?.27:.1,to=start+len*(k<0?.5:lo+(.7-lo)*route[k]),d='M'+line.join('L'),t=small?26:42;
+ $('way').innerHTML=`<g fill="none" stroke-linejoin="miter"><path d="${d}" stroke="#000" stroke-width="${t+10}"/><path d="${d}" stroke="#38332a" stroke-width="${t}"/><path id="gone" d="${d}" stroke="#ffd21f" stroke-width="${t}"/><path d="${d}" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" opacity=".7"/></g>`;
+ $('rider').innerHTML=(me()?block(beeOf(me())):mascot())+(k<0?'':`<b>${Math.floor(route[k]*100)}%</b>`);
+ cancelAnimationFrame(ride);if(matchMedia('(prefers-reduced-motion:reduce)').matches||(moved&&!fresh))return putBee(to);
+ const from=Math.min(riderAt,sum(0)),ms=Math.min(2200,300+Math.abs(to-from)*3);let t0;putBee(from);if(Math.abs(to-from)>1)ride=requestAnimationFrame(function step(now){t0??=now;const q=Math.min(1,(now-t0)/ms),e=1-(1-q)**3;putBee(from+(to-from)*e);if(q<1)ride=requestAnimationFrame(step)})}
+$('goals').addEventListener('toggle',e=>{const g=goals[e.target.dataset?.goal];if(!g||opened.has(g)===e.target.open)return;opened[e.target.open?'add':'delete'](g);if(e.target.open&&wayW<860)document.querySelectorAll('#goals .ml[open]').forEach(d=>{if(d!==e.target)d.open=false});tail()},true);
+/* an open list hangs over the road, so the road never moves; only what comes after the road makes room */
+function tail(){const b=$('trail').getBoundingClientRect().bottom;$('trail').style.marginBottom=Math.max(0,...[...document.querySelectorAll('#goals .gcard')].map(c=>c.getBoundingClientRect().bottom-b+10))+'px'}
+const wayRO=new ResizeObserver(()=>layWay(false));wayRO.observe($('trail'));
+
+/* ---------- gear ---------- */
+let gkind='tool';
+function drawGear(){const all=Object.keys(ITEMS).filter(n=>ITEMS[n].t!=='amulet'),have=all.filter(n=>mine[n]).length,q=key($('gq').value),k=q?'':gkind,w=$('gs').value;
+ $('gkinds').innerHTML=[...Object.entries(KINDS).filter(([k])=>k!=='amulet'),['','Everything']].map(([v,n])=>`<button data-a="gkind:${v}" aria-pressed="${!q&&v===gkind}">${n}</button>`).join('');
+ $('gown').textContent=`You have ${have} of ${all.length}`;$('gbar').style.width=have/all.length*100+'%';$('gpicl').hidden=!A.assets;
+ const show=all.filter(n=>{const i=ITEMS[n];return(!k||i.t===k)&&(!w||(w==='yes')===!!mine[n])&&(!q||key(n+i.shop+i.mats.map(m=>m[1])+i.stats).includes(q))});
+ $('glist').innerHTML=Object.keys(KINDS).map(t=>{const l=show.filter(n=>ITEMS[n].t===t);return l.length?`<div class="kind"><h3 style="font-size:1.5rem">${KINDS[t]}</h3><span class="mute">${l.length}</span></div><div class="gear">${l.map(n=>{const i=ITEMS[n];return `<div class="card it${mine[n]?' own':''}" style="--k:${KCOL[t]}"><div class="art2">${itemArt(n)}</div><div class="inf"><h3 title="${esc(n)}">${esc(n)}</h3><div class="price">${price(n)}</div><div class="mute shop">${esc(i.shop)||'&nbsp;'}</div>${i.mats.length?`<details class="ml"><summary>Materials:</summary>${costList(0,i.mats)}</details>`:'<div class="nomat">No materials</div>'}${i.stats?`<details class="ml"><summary>Stats:</summary><p>${esc(i.stats)}</p></details>`:'<div class="nomat">No stats</div>'}<div class="row"><button class="btn" data-a="have:${esc(n)}" aria-pressed="${!!mine[n]}">${mine[n]?'Got it ✓':'I have it'}</button>${i.cost&&!mine[n]?`<button class="btn" data-a="want:${esc(n)}">Add goal</button>`:''}</div></div></div>`}).join('')}</div>`:''}).join('')||`<div class="card empty">${mascot()}<h3>No gear like that</h3><p class="mute">Try another word or filter.</p></div>`}
+/* editors can swap the block models for real pictures: pasted one by one, or many files matched by name */
+const PICS=()=>[...Object.keys(ITEMS),...Object.keys(MAT)],wiki=n=>'https://bee-swarm-simulator.fandom.com/wiki/'+encodeURIComponent(n.replace(/ /g,'_')).replace(/'/g,'%27');
+async function squarePic(x){const u=URL.createObjectURL(x);try{const i=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u}),c=document.createElement('canvas'),m=Math.max(i.width,i.height),z=256/m;c.width=c.height=256;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,(256-i.width*z)/2,(256-i.height*z)/2,i.width*z,i.height*z);return await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){return null}finally{URL.revokeObjectURL(u)}}
+const keepPics=ids=>tryWrite(async()=>{await lined('pack',()=>write('pack','gear',{items:ids}));pack={...pack,...ids}});
+async function putPic(n,x){const b=await squarePic(x);if(!b)return 'bad';let id;return await tryWrite(async()=>{id=(await A.assets.upload(b)).id})&&await keepPics({[key(n)]:id})?'ok':'stop'}
+const picFor=name=>{const k=key(name.replace(/\.[^.]+$/,''));return PICS().filter(n=>k.includes(key(n))||'the'+k===key(n)).sort((a,b)=>b.length-a.length)[0]};
+/* many files: send every picture first, then save the whole list in one go */
+async function gearPics(files){const todo=[...new Map(files.map(x=>[picFor(x.name),x]).filter(([n])=>n))],skip=files.length-todo.length,ids={};let done=0,stop=false,bad=0;const say=t=>{const e=$('pnm');if(e)e.textContent=t;else toast(t)};
+ await Promise.all([0,1,2,3].map(async()=>{while(todo.length&&!stop){const [n,x]=todo.shift(),b=await squarePic(x);if(!b){bad++;continue}if(!await tryWrite(async()=>{ids[key(n)]=(await A.assets.upload(b)).id}))stop=true;else say(`${++done} pictures sent…`)}}));
+ const n=Object.keys(ids).length;if(n&&!await keepPics(ids))return render();const left=skip+bad;if(!stop)toast(n?`${n} ${n===1?'picture':'pictures'} added.${left?` ${left} ${left===1?'file':'files'} left out, no item by that name.`:''}`:'None of those files match an item by name.');render()}
+let pn='',pbusy=false;
+const pnext=()=>{const l=PICS(),i=l.indexOf(pn),o=[...l.slice(i+1),...l.slice(0,i+1)];return o.find(n=>!picId(n))||o[0]};
+function picDlg(n){pn=n||PICS().find(n=>!picId(n))||PICS()[0];
+ ask(`<h3>Add real pictures</h3><label class="l">Item<select class="f" id="pni">${[...Object.entries(KINDS).map(([t,v])=>[v,Object.keys(ITEMS).filter(n=>ITEMS[n].t===t)]),['Materials',Object.keys(MAT)]].map(([v,l])=>`<optgroup label="${v}">${l.map(n=>`<option value="${esc(n)}"></option>`).join('')}</optgroup>`).join('')}</select></label>
+ <div class="gtop"><div id="pnp"></div><ol class="steps"><li><a id="pnw" target="_blank" rel="noopener">Open its wiki page</a></li><li>Right-click the picture and copy the image</li><li>Come back and press Ctrl+V</li></ol></div><p id="pnm" class="mute" aria-live="polite"></p>
+ <div class="row"><button type="button" class="btn" id="pns">Skip</button><label class="btn">Choose files<input type="file" id="pnf" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" value="">Done</button></div><p class="mute">Saved a whole web page? Press Choose files, open its folder and select everything. Each picture goes to the right item by its file name.</p>`,()=>{});
+ $('pni').onchange=()=>{pn=$('pni').value;picShow()};$('pns').onclick=()=>{pn=pnext();picShow()};$('pnf').onchange=async()=>{const l=[...$('pnf').files],one=l.length===1&&!PICS().some(n=>key(l[0].name).includes(key(n)));$('pnf').value='';if(!l.length)return;if(one)return picPut(l[0]);await gearPics(l);if($('pni'))picShow()};picShow()}
+function picShow(){const l=PICS();for(const o of $('pni').options)o.textContent=(picId(o.value)?'✓ ':'')+o.value;$('pni').value=pn;$('pnw').href=wiki(pn);$('pnw').textContent=`Open the ${pn} wiki page`;$('pnp').innerHTML=ITEMS[pn]?itemArt(pn):picId(pn)?`<img class="goalpic" src="/_blob/${picId(pn)}" alt="">`:model('~'+pn);$('pnm').textContent=`${l.filter(picId).length} of ${l.length} have a real picture`}
+async function picPut(x){if(pbusy)return;pbusy=true;const n=pn;$('pnm').textContent='Saving…';const r=await putPic(n,x);pbusy=false;if(r==='ok'){toast(n+' added');pn=pnext()}else if(r==='bad')toast('That is not a picture. Copy the image itself, not its link.');render();if($('dlg').open&&$('pni'))picShow()}
+addEventListener('paste',e=>{if(!$('dlg').open||!$('pni'))return;const x=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith('image/'))?.getAsFile();e.preventDefault();x?picPut(x):toast('That is not a picture. Copy the image itself, not its link.')});
+
+/* ---------- tools ---------- */
+const plan=()=>[1,2,3,4,5].map(i=>f['w'+i]).filter(k=>WAX[k]&&k!=='none');
+function setPlan(p){for(let i=1;i<=5;i++)f['w'+i]=p[i-1]||'none';rolled=''}
+function bond(){const a=+f.bfrom,b=+f.bto,n=Math.min(50,Math.max(1,Math.floor(+f.bees)||1)),mult=1+(+f.puppy?.2:0)+Math.min(50,Math.max(0,+f.bonus||0))/100;
+ const need=BOND.slice(a-1,Math.max(a,b)-1).reduce((x,y)=>x+y,0),treats=Math.ceil(need/(10*mult)-1e-9)*n;return{ok:b>a,need,treats,cost:treats*1e4,name:`Level ${n} bee${n>1?'s':''} ${a} → ${b}`}}
+function slots(){const a=+f.sfrom,b=+f.sto,r=[];for(let s=a+1;s<=b;s++)r.push({name:'Hive slot '+s,cost:SLOT[s-26]});return r}
+const pc=x=>+(x*100).toFixed(2)+'%';
+function drawCalc(t){for(const c of ['bond','slots','wax'])$('c-'+c).style.display=c===t?'':'none';press('calcseg','go:'+t);
+ if(t==='bond'){const r=bond();$('bout').innerHTML=block('Puppy')+(r.ok?`<p class="mute">Honey for Treats</p><div class="big">${fmt(r.cost)}</div><p>${fmt(r.treats)} Treats · ${fmt(r.need)} bond per bee</p><button class="btn" data-a="bsend">Add to goals</button>`:'<p>Pick a level above your current one.</p>')}
+ if(t==='slots'){const r=slots(),sum=r.reduce((x,g)=>x+g.cost,0),mx=Math.max(...r.map(g=>g.cost));$('sout').innerHTML=block('Carpenter')+(r.length?`<p class="mute">${r.length} slot${r.length>1?'s':''}</p><div class="big">${fmt(sum)}</div><p>honey</p><button class="btn" data-a="ssend">Add to goals</button>`:'<p>Pick more slots than you own.</p>');
+  $('slist').innerHTML=r.map(g=>`<div style="display:grid;grid-template-columns:92px 1fr 68px;gap:10px;align-items:center;margin-top:6px"><span>${g.name.slice(5)}</span><span class="bar" style="height:10px"><i style="width:${Math.max(3,g.cost/mx*100)}%;background:var(--go)"></i></span><b style="text-align:right">${fmt(g.cost)}</b></div>`).join('')}
+ if(t==='wax'){const p=plan(),sv=p.reduce((x,k)=>x*(WAX[k][2]?WAX[k][1]:1),1),al=p.reduce((x,k)=>x*WAX[k][1],1);
+  $('waxes').innerHTML=[0,1,2,3,4].map(i=>p[i]?`<button class="wx ${p[i]}" data-a="unwax:${i}" aria-label="Take out ${p[i]} wax">${WAX[p[i]][0]}</button>`:'<div class="wx"></div>').join('');
+  $('wout').innerHTML=block('Demo')+(p.length?`<p class="mute">Beequip survives</p><div class="big">${pc(sv)}</div><p>Every wax works: ${pc(al)}</p><div class="row"><button class="btn" data-a="roll">Try once</button><button class="btn" data-a="many">Try 1,000 times</button></div><p aria-live="polite"><b>${rolled}</b></p>`:'<p>Add a wax to see the odds.</p>')}}
+function attempt(){let hits=0;for(const k of plan()){if(Math.random()<WAX[k][1])hits++;else if(WAX[k][2])return -1}return hits}
+
+/* ---------- accounts and shared posts ---------- */
+const TOPICS=['Beginner','Hive','Farming','Bosses','Quests','Items'];
+const SOLO=!window.claude?.use;document.documentElement.classList.toggle('solo',SOLO);
+const A={status:'loading',db:null,uid:null,owner:false,deny:false,people:{},hives:{},guides:{},priv:{}};
+const me=()=>A.uid?A.people[A.uid]:null;
+const HOUSE={uid:'',name:'Honeyroad',bee:'Basic',bio:''};
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function posts(){const out=[];for(const [k,src] of [['hive',A.hives],['guide',A.guides]])for(const uid in src)for(const [id,x] of Object.entries(src[uid]||{})){if(!x||typeof x!=='object'||!new RegExp('^'+k+'-[a-z0-9]{4,16}$').test(id))continue;const p={id,kind:k,uid,at:+x.at||0,name:str(x.name,80)||'Untitled',text:str(x.text,6000)};if(k==='hive'){if(!decode(x.code))continue;p.code=x.code}else{p.topic=TOPICS.includes(x.topic)?x.topic:'Beginner';p.bee=COLOR[x.bee]?x.bee:'Basic';p.hive=str(x.hive,30)}out.push(p)}
+ const likes={};for(const u in A.people)for(const [id,v] of Object.entries(A.people[u].likes||{}))if(v===true)likes[id]=(likes[id]||0)+1;for(const p of out)p.likes=likes[p.id]||0;return out}
+const author=p=>p.uid?(A.people[p.uid]||{name:'A player',bee:'Basic'}):HOUSE;
+const beeOf=u=>COLOR[u?.bee]?u.bee:'Basic';
+function topBee(h){const c={};h.forEach(x=>{if(x)c[x[0]]=(c[x[0]]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'Basic'}
+const iLike=id=>me()?.likes?.[id]===true;
+function card(p){const u=author(p),d=p.code&&decode(p.code),s=d&&stats(d.h,d.o);return `<button class="card post" data-a="open:${p.id}"><div class="art" ${d?'':`style="background:var(--${{Red:'red',Blue:'blue',Colorless:'white'}[COLOR[p.bee]]})"`}>${d?mini(d)+block(topBee(d.h)):block(p.bee)}</div><div><b>${esc(p.name)}</b><div class="mute">${d?`${s.label} · ${s.k} bees`:p.topic}</div><div class="by">${p.priv?ic('lock')+'Only you can see this':face(beeOf(u))+`<span>${esc(u.name)}</span><span class="likes ${iLike(p.id)?'liked':''}">${ic('heart')}${p.likes||0}</span>`}</div></div></button>`}
+const NOTE={loading:'Loading what players shared…',off:'Open this page signed in to Claude to see what players shared and to make a profile. You can always trade hives with a code.',late:'Players’ posts are taking a while to load. They will show up here on their own.',lost:'Players’ posts can’t be reached right now. Reopen the page to try again.'};
+function drawCom(){const k=com.kind;press('comseg','com:'+k);$('comnew').textContent=k==='hive'?'Share my hive':'Write a guide';const n=NOTE[A.status];$('comnote').hidden=!n;$('comnote').textContent=n||'';
+ const opts=k==='hive'?['All colours','Red','Blue','White','Cyan','Purple','Pink','Mixed']:['All topics',...TOPICS],sel=$('comf');if(sel.dataset.k!==k){sel.dataset.k=k;sel.innerHTML=opts.map(o=>`<option>${o}</option>`).join('')}
+ const q=$('comq').value.trim().toLowerCase(),fl=sel.selectedIndex?sel.value:'';
+ let l=posts().filter(p=>p.kind===k&&(!q||(p.name+' '+author(p).name+' '+p.text).toLowerCase().includes(q))&&(!fl||(k==='hive'?stats(decode(p.code).h,decode(p.code).o).label:p.topic)===fl));
+ l.sort($('coms').value==='top'?(a,b)=>b.likes-a.likes||b.at-a.at:(a,b)=>b.at-a.at);
+ $('comlist').innerHTML=l.slice(0,com.max).map(card).join('')||`<div class="card empty" style="grid-column:1/-1">${mascot()}${posts().some(p=>p.kind===k)?'<h3>Nothing matches</h3><p class="mute">Try another word or filter.</p>':k==='hive'?'<h3>No hives shared yet</h3><p class="mute">Share yours and it shows up here for everyone.</p>':'<h3>No guides yet</h3><p class="mute">Write the first one and it shows up here for everyone.</p>'}</div>`;$('commore').hidden=l.length<=com.max}
+/* tiny format: "## heading", "- list", [[Bee]] */
+function rich(t){const inl=s=>esc(s).replace(/\[\[(\w+)\]\]/g,(m,n)=>COLOR[n]?`<span class="inl">${face(n)}${n} Bee</span>`:m);let out='',ul=false,para=[];const flush=()=>{if(para.length)out+=`<p>${para.join('<br>')}</p>`;para=[]},end=()=>{if(ul)out+='</ul>';ul=false};
+ for(const raw of String(t).split('\n')){const l=raw.trim();if(l.startsWith('- ')){flush();if(!ul){out+='<ul>';ul=true}out+=`<li>${inl(l.slice(2))}</li>`;continue}end();if(l.startsWith('## ')){flush();out+=`<h3>${inl(l.slice(3))}</h3>`}else if(!l)flush();else para.push(inl(l))}flush();end();return out}
+const find=id=>posts().find(p=>p.id===id)||(A.priv[id]&&{...A.priv[id],id,kind:'hive',uid:A.uid,priv:true,likes:0});
+function drawPost(id){const p=find(id),el=$('post');if(!p||p.kind==='hive'&&!decode(p.code)){el.innerHTML=`<div class="card empty">${mascot()}<h3>${A.status==='loading'?'Loading…':'This post is gone'}</h3><p class="mute">${A.status==='loading'?'':'Its author may have deleted it.'}</p><button class="btn" data-a="go:community">Back to players</button></div>`;return}
+ const u=author(p),mine=p.uid&&p.uid===A.uid,by=p.priv?`<div class="by">${ic('lock')}Only you can see this</div>`:p.uid?`<button class="by" style="border:0;background:none;padding:0;cursor:pointer;min-height:44px" data-a="user:${esc(p.uid)}">${face(beeOf(u))}<b>${esc(u.name)}</b></button>`:`<div class="by">${face('Basic')}<b>Made by Honeyroad</b></div>`;
+ const acts=`<div class="row">${p.priv?'':`<button class="btn ${iLike(id)?'liked':''}" data-a="like:${id}" aria-pressed="${iLike(id)}">${ic('heart')}${p.likes}</button>`}${mine&&p.kind==='guide'?`<button class="btn" data-a="editguide:${id}">${ic('pen')}Edit</button>`:''}${mine||p.uid&&A.owner?`<button class="btn bad" data-a="del:${id}">${ic('bin')}${mine?'Delete':'Remove'}</button>`:''}</div>`;
+ const back=`<button class="btn" data-a="${mine?'me':'com:'+p.kind}" style="margin-bottom:16px">${ic('back')}Back</button>`;
+ if(p.kind==='hive'){const d=decode(p.code),s=stats(d.h,d.o),on=active(d.h,d.o).on;el.innerHTML=back+`<div class="two"><div class="card">${mini(d,true)}</div><div class="card stack" style="align-self:start"><h2>${esc(p.name)}</h2>${by}${p.text?`<p style="white-space:pre-line;overflow-wrap:anywhere">${esc(p.text)}</p>`:''}<div class="verd" style="background:${s.bg};color:${s.ink}">${s.k?s.label+' hive':'Empty hive'}</div>${colorBar(s)}<div class="nums">${[['Bees',s.k+' of '+d.o],['Gifted',s.gifted],...s.rows.slice(0,2)].map(([l,v])=>`<div><span class="mute">${l}</span><b>${esc(v)}</b></div>`).join('')}</div>${on.length?`<p><b>Combos:</b> ${on.map(c=>c.name).join(', ')}</p>`:''}<div class="row"><button class="btn main" data-a="use:${id}">Open in my builder</button><button class="btn" data-a="code:${id}">${ic('copy')}Copy code</button></div>${acts}</div></div>`}
+ else{const h=p.hive&&find(p.hive);el.innerHTML=`<div class="read">${back}<div class="card"><div class="cover" style="background:var(--${{Red:'red',Blue:'blue',Colorless:'white'}[COLOR[p.bee]]})">${block(p.bee)}</div><h2>${esc(p.name)}</h2><div class="row" style="justify-content:space-between;margin-block:8px 18px">${by}<span class="mute">${p.topic}</span></div><div class="text">${rich(p.text)}</div>${h&&!h.priv&&h.kind==='hive'?`<div style="max-width:320px;margin-top:22px">${card(h)}</div>`:''}<div style="margin-top:22px">${acts}</div></div></div>`}}
+function drawMe(uid){const mine=!uid||uid===A.uid,u=mine?me():A.people[uid],el=$('me');
+ if(!u){el.innerHTML=`<div class="card empty">${mascot()}<h3>${A.status==='loading'?'Loading…':'No profile yet'}</h3><p class="mute">Make one to save hives, write guides and like what others share.</p><div class="row"><button class="btn main" data-a="join">Create profile</button></div></div>`;return}
+ const id=mine?A.uid:uid,l=posts().filter(p=>p.uid===id).sort((a,b)=>b.at-a.at),pv=mine?Object.entries(A.priv).filter(([,x])=>decode(x.code)).map(([id,x])=>({...x,id,kind:'hive',priv:true})).sort((a,b)=>b.at-a.at):[],lk=mine?posts().filter(p=>iLike(p.id)):[];
+ const sec=(t,x,e)=>x.length?`<div class="block"><div class="head"><h3>${t}</h3></div><div class="grid">${x.map(card).join('')}</div></div>`:e||'';
+ el.innerHTML=`<div class="card prof">${block(beeOf(u))}<div><h2>${esc(u.name)}</h2><p style="overflow-wrap:anywhere">${esc(u.bio)}</p><p class="mute">${[['hive',l.filter(p=>p.kind==='hive').length],['guide',l.filter(p=>p.kind==='guide').length],['like',l.reduce((a,p)=>a+p.likes,0)]].map(([w,n])=>n+' '+w+(n===1?'':'s')).join(' · ')}</p></div>${mine?`<div class="row"><button class="btn" data-a="join">${ic('pen')}Edit</button><button class="btn bad" data-a="leave">Delete profile</button></div>`:''}</div>`+
+ (l.length||pv.length||!mine?'':`<div class="card empty">${mascot()}<h3>Nothing shared yet</h3><p class="mute">Save your hive here, or teach others something you worked out.</p><div class="row"><button class="btn main" data-a="savehive">Save my hive</button><button class="btn" data-a="newguide">Write a guide</button></div></div>`)+
+ sec('Shared hives',l.filter(p=>p.kind==='hive'))+sec('Private hives',pv)+sec('Guides',l.filter(p=>p.kind==='guide'))+sec('Liked',lk)}
+function drawWho(){const u=me(),w=$('who');w.innerHTML=u?face(beeOf(u))+esc(u.name):'Create profile';w.classList.toggle('who',!!u)}
+
+/* one document per player in each collection, so the access rules let people change only their own */
+async function write(coll,uid,patch){const r=A.db.doc(coll+'/'+uid);const s=await r.get();return s.exists?r.update(patch):r.set(patch)}
+const queue={};const lined=(k,fn)=>queue[k]=(queue[k]||Promise.resolve()).catch(()=>{}).then(fn);
+async function tryWrite(fn,ok){try{await fn();if(ok)toast(ok);return true}catch(e){const c=e&&e.code;if(c==='invalid_argument'||c==='not_granted')A.deny=true;toast(A.deny?'You can look around, but only people invited to edit this page can post.':c==='quota_exceeded'?'Honeyroad is out of space, so this was not saved.':'That was not saved. Try again in a moment.');return false}}
+function gate(){if(!A.db||!A.uid){ask(`<h3>${A.status==='loading'?'Still connecting':'Sign in to Claude first'}</h3><p>${A.status==='loading'?'Try again in a few seconds.':'Your Honeyroad profile is tied to your Claude account, so there is no extra password. Open this page signed in to make one.'}</p><p class="mute">Without a profile you can still trade hives with a code.</p><div class="row"><button class="btn main" value="copy">Copy my hive code</button><button class="btn" value="">Close</button></div>`,r=>{if(r==='copy')copy(encode(hive,own()))});return false}
+ if(A.deny){toast('You can look around, but only people invited to edit this page can post.');return false}return true}
+let after=null;const need=fn=>{if(!gate())return;if(me())fn();else{after=fn;joinDlg()}};
+
+/* ---------- dialogs ---------- */
+let onDlg=null;function ask(html,done,check){$('dform').innerHTML=html;onDlg={done,check};if(!$('dlg').open)$('dlg').showModal()}
+$('dform').addEventListener('submit',e=>{e.preventDefault();const v=e.submitter?.value||'',d=Object.fromEntries(new FormData($('dform')));if(v&&onDlg.check){const m=onDlg.check(d,v);if(m){let p=$('dform').querySelector('.err');if(!p){p=document.createElement('p');p.className='err';p.setAttribute('role','alert');$('dform').lastElementChild.before(p)}p.textContent=m;return}}const o=onDlg;$('dlg').close();if(v)o.done(v,d);else after=null});
+$('dlg').addEventListener('cancel',()=>after=null);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){$('dlg').close();after=null}});
+const pickBee=sel=>`<div><b>Your bee</b><div class="pickb" style="margin-top:6px">${NAMES.map(n=>`<label title="${n}"><input type="radio" name="bee" value="${n}" aria-label="${n}" ${n===sel?'checked':''}>${face(n)}</label>`).join('')}</div></div>`;
+function joinDlg(){const u=me(),was=u||{name:'',bee:'Basic',bio:''};ask(`<h3>${u?'Edit profile':'Create your profile'}</h3><label class="l">Player name<input class="f" id="dname" name="name" value="${esc(was.name)}" maxlength="20" autocomplete="off" placeholder="HoneyFox"></label>${pickBee(beeOf(was))}<label class="l">About you<input class="f" id="dbio" name="bio" value="${esc(was.bio)}" maxlength="120" autocomplete="off" placeholder="Blue hive, 42 bees"></label><p class="mute">Everyone here can see this. Pick a nickname, not your real name.</p><div class="row"><button class="btn main" value="ok">${u?'Save':'Create profile'}</button><button class="btn" value="">Cancel</button></div>`,
+ async(v,d)=>{const next=after;after=null;const p={name:d.name.trim(),bee:d.bee,bio:d.bio.trim()};if(!u)p.at=Date.now();if(await tryWrite(()=>lined('people',()=>write('people',A.uid,p)),u?'Profile saved':'Welcome, '+p.name)){A.people[A.uid]={likes:{},...A.people[A.uid],...p};if(next)next();else go('me')}},
+ d=>{const n=d.name.trim();if(!/^[\p{L}\p{N}_ .-]{3,20}$/u.test(n))return 'Use 3 to 20 letters or numbers.';if(Object.entries(A.people).some(([id,p])=>id!==A.uid&&String(p.name).toLowerCase()===n.toLowerCase()))return 'Someone already uses that name.'})}
+const newId=k=>k+'-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+function saveDlg(){const code=encode(hive,own());if(!hive.slice(0,own()).some(Boolean)){toast('Add some bees first.');return}if(SOLO)return copy(code);
+ ask(`<h3>Save your hive</h3><label class="l">Name<input class="f" id="dhn" name="name" maxlength="60" autocomplete="off" placeholder="My blue hive"></label><label class="l">What is it good for?<textarea class="f" id="dht" name="text" rows="3" maxlength="500"></textarea></label><div class="row"><button class="btn main" value="pub">Share with players</button><button class="btn" value="priv">${ic('lock')}Keep private</button></div><details><summary>Send it as a code</summary><p class="mute" style="overflow-wrap:anywhere;margin-bottom:8px">${code}</p></details><div class="row"><button class="btn" value="copy">${ic('copy')}Copy code</button><button class="btn" value="">Cancel</button></div>`,
+ (v,d)=>{if(v==='copy')return copy(code);need(async()=>{const x={name:d.name.trim(),text:d.text.trim(),code,at:Date.now()},id=newId('hive');
+  if(v==='priv'){if(await tryWrite(()=>A.db.doc('data/users/'+A.uid+'/'+id).set(x),'Saved. Only you can see it.')){A.priv={...A.priv,[id]:x};go('me')}}
+  else if(Object.values(A.hives[A.uid]||{}).filter(Boolean).length>=40)toast('You already share 40 hives. Delete one first.');
+  else if(await tryWrite(()=>lined('hives',()=>write('hives',A.uid,{items:{[id]:x}})),'Your hive is shared')){A.hives[A.uid]={...A.hives[A.uid],[id]:x};go('post',id)}})},
+ (d,v)=>v!=='copy'&&d.name.trim().length<2?'Give your hive a name.':'')}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Hive code copied')}catch(e){ask(`<h3>Copy this code</h3><textarea class="f" id="dcode" rows="4" readonly>${esc(t)}</textarea><div class="row"><button class="btn" value="">Close</button></div>`,()=>{});$('dcode').select()}}
+let gpick={};
+/* typing a name finds the item, its picture, price and materials */
+function goalList(){const q=key($('dgn').value),t=$('dgt').value,o=own(),L=[];
+ if(!t)for(let s=o+1;s<=Math.min(50,o+3);s++)L.push(['Hive slot '+s,SLOT[s-26],'slot']);if(t==='slot')for(let s=o+1;s<=50;s++)L.push(['Hive slot '+s,SLOT[s-26],'slot']);
+ if(t!=='slot'&&t!=='bee')for(const n in ITEMS)if(!t||ITEMS[n].t===t)L.push([n,ITEMS[n].cost,n]);if(!t||t==='bee')for(const n of NAMES)L.push([n+' Bee',0,n]);
+ const l=L.filter(x=>key(x[0]).includes(q)||q&&gpick.pic===x[2]);
+ $('dgl').innerHTML=l.map(([n,c,p])=>`<button type="button" class="gr" data-g="${esc(n)}" aria-pressed="${gpick.name===n}">${gart(p)}<b>${esc(n)}</b><span class="price">${c?fmt(c):ITEMS[p]&&price(p)==='Free'?'Free':'–'}</span><span class="ms">${(ITEMS[p]?.mats||[]).map(m=>chip(m)).join('')||'<span class="mute">'+(c?'Honey only':'')+'</span>'}</span></button>`).join('')||'<p class="mute" style="padding:10px">Nothing by that name, so it will be your own goal. Just add its cost.</p>'}
+const known=()=>!!gpick.c&&key($('dgn').value)===key(gpick.name);
+function goalShow(){$('dgp').innerHTML=gart(gpick.img||gpick.pic||'jar');const t=$('dgn').value.trim(),k=known();$('dgl2').hidden=k||!t;$('dgm').innerHTML=k?costList(gpick.c,ITEMS[gpick.pic]?.mats||[]):t?(gpick.pic&&ITEMS[gpick.pic]?.mats.length?costList(0,ITEMS[gpick.pic].mats):''):'<p class="mute">Type a name or pick one below. The honey cost and materials fill in by themselves.</p>'}
+function goalPick(m,typed){gpick=m?{img:gpick.img,own:gpick.own,...m}:{img:gpick.img,own:gpick.own};if(!gpick.own)$('dgc').value=m&&m.c?exact(m.c):'';if(!typed&&m)$('dgn').value=m.name;goalShow()}
+function goalDlg(){gpick={};ask(`<button value="ok" hidden></button><h3>Add a goal</h3><label class="l">Goal name<input class="f" id="dgn" name="name" maxlength="60" autocomplete="off" placeholder="Bubble Mask"></label><div class="gtop"><div id="dgp"></div><div><div id="dgm"></div><label class="l" id="dgl2" hidden>Honey cost<input class="f" id="dgc" name="cost" autocomplete="off" placeholder="100m"></label></div></div>
+ <div class="row" style="justify-content:space-between"><b>Pick from the game</b><select class="f" id="dgt" aria-label="Kind" style="width:auto"><option value="">Everything</option>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="slot">Hive slots</option><option value="bee">Bees</option></select></div><div class="pick" id="dgl"></div>
+ <div class="row"><button class="btn main" value="ok">Add goal</button><button class="btn" value="">Cancel</button><label class="btn">Own picture<input type="file" id="dgf" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>`,
+ (v,d)=>{touched();const g={name:gpick.name&&key(d.name)===key(gpick.name)?gpick.name:d.name.trim()||'Goal',cost:known()||gpick.c&&d.cost===exact(gpick.c)?gpick.c:parse(d.cost),pic:gpick.pic||''};if(gpick.img)g.img=gpick.img;goals.push(g);render()},d=>!d.name.trim()?'Type a goal name or pick one from the list.':!known()&&!(parse(d.cost)>0)?'Type a honey cost like 15b.':'');
+ goalList();goalShow();$('dgn').oninput=()=>{goalPick(match($('dgn').value),true);goalList();$('dgl').scrollTop=0};$('dgc').oninput=()=>{gpick.own=!!$('dgc').value.trim()};$('dgt').onchange=goalList;
+ $('dgl').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;gpick.own=false;goalPick(match(b.dataset.g));$('dgl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!known())$('dgc').focus()};
+ $('dgf').onchange=()=>{const x=$('dgf').files[0];if(!x)return;const u=URL.createObjectURL(x),i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=Math.max(i.width,i.height),k=112/m;c.width=c.height=112;c.getContext('2d').drawImage(i,(112-i.width*k)/2,(112-i.height*k)/2,i.width*k,i.height*k);gpick.img=c.toDataURL('image/png');goalShow();URL.revokeObjectURL(u)};i.onerror=()=>{toast('That file is not a picture.');URL.revokeObjectURL(u)};i.src=u}}
+
+/* ---------- guide editor ---------- */
+const fresh=()=>({id:'',title:'',topic:'Beginner',bee:'Honey',hive:'',body:''});
+function drawWrite(){draft=draft||fresh();$('wh').textContent=draft.id?'Edit guide':'Write a guide';$('gpub').textContent=draft.id?'Save changes':'Publish guide';
+ $('gtopic').innerHTML=TOPICS.map(t=>`<option>${t}</option>`).join('');$('gbee').innerHTML=NAMES.map(t=>`<option>${t}</option>`).join('');$('ghive').innerHTML='<option value="">None</option>'+posts().filter(p=>p.kind==='hive'&&p.uid&&p.uid===A.uid).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ all('[data-d]').forEach(e=>e.value=draft[e.dataset.d]||'');$('ghive').value=draft.hive;if($('ghive').selectedIndex<0)$('ghive').value='';preview()}
+function preview(){$('gprev').innerHTML=draft.body.trim()?rich(draft.body):'<p class="mute">Your guide shows up here as you type.</p>'}
+
+/* ---------- routing and render ---------- */
+const PAGES=['home','gear','hive','road','bond','slots','wax','community','me','write'];
+function go(n,arg,quiet){if(/^(hive|guide)-[a-z0-9]+$/.test(n)){arg=n;n='post'}if(n!=='post'&&n!=='user'&&!PAGES.includes(n)||SOLO&&/^(post|user|community|me|write)$/.test(n))n='home';if(n==='road'&&view.n!=='road')riderAt=0;view={n,arg};if(n!=='post'&&n!=='user')tab=n;
+ const sec={bond:'calc',slots:'calc',wax:'calc',user:'me'}[n]||n;all('main>section').forEach(s=>s.classList.toggle('on',s.id===sec));
+ const nav={post:'community',write:'community',calc:'calc',me:'',user:'community'}[n==='user'?'user':sec]??sec;all('.tabs button').forEach(b=>b.dataset.t===nav?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(n==='write')drawWrite();const h=n==='post'?arg:n;if(!quiet){if(n!=='user'&&location.hash.slice(1)!==h)location.hash=h;scrollTo(0,0)}render()}
+function drawHome(){const o=own(),s=stats(hive,o),{have,rate,h,ok}=pace(),g=goals[0];
+ $('hcards').innerHTML=`<div class="card peek">${mini({h:hive,o})}<div class="stack"><div><p class="mute">Your hive${demo?' (example)':''}</p><div class="big">${s.k?s.label+' hive':'No bees yet'}</div></div><p>${s.k} of ${o} bees, ${active(hive,o).on.length} combos active</p><button class="btn" data-a="go:hive">Edit hive</button></div></div>
+ <div class="card peek">${g?`<div style="width:92px;flex:none">${gart(picOfGoal(g))}</div>`:''}<div class="stack" style="flex:1"><div><p class="mute">Next goal${demo?' (example)':''}</p><div class="big">${g?esc(g.name):'Nothing planned'}</div></div>${g?`<div class="bar"><i style="width:${ok?Math.min(100,have/g.cost*100):0}%;background:var(--go)"></i></div><p>${ok?(([d,t])=>`<span class="when"><span class="ok">${t||d}</span>${t?` <span class="mute">${d}</span>`:''}</span><br>${fmt(Math.min(have,g.cost))} of ${fmt(g.cost)} honey`)(eta((g.cost-have)/rate,h)):'Check your pace to see a date.'}</p>`:'<p>Add a goal to see the day you can afford it.</p>'}<button class="btn" data-a="go:road">See goals</button></div></div>`;
+ $('hgear').innerHTML=['Porcelain Dipper','Bubble Mask','Petal Belt','Coconut Canister','Gummy Boots','Crimson Guard','Tide Popper','The Supreme Saturator'].map(n=>`<button data-a="go:gear" style="background:${KCOL[ITEMS[n].t]}" aria-label="${esc(n)}">${itemArt(n)}</button>`).join('');
+ const l=posts();$('hcomb').hidden=!l.length;$('hcom').innerHTML=l.sort((a,b)=>b.at-a.at).slice(0,3).map(card).join('')}
+function sync(){all('[data-f]').forEach(e=>{const v=f[e.dataset.f];if(e.type==='checkbox')e.checked=v===true||+v>0;else if(document.activeElement!==e)e.value=v});all('[data-demo]').forEach(e=>e.hidden=!demo)}
+function render(){save();sync();drawWho();const n=view.n;if(n==='home')drawHome();if(n==='hive')drawHive();if(n==='road')drawRoad();if(n==='gear')drawGear();if(/bond|slots|wax/.test(n))drawCalc(n);if(n==='community')drawCom();if(n==='post')drawPost(view.arg);if(n==='me')drawMe();if(n==='user')drawMe(view.arg)}
+/* shared data arrived: redraw only what shows it, and never the page someone is typing in */
+function arrived(pics){drawWho();if(['home','community','post','me','user'].includes(view.n)||pics&&/gear|road/.test(view.n)&&!document.activeElement?.matches('input'))render()}
+
+const ACT={
+ pics:()=>picDlg(),
+ gkind(a){gkind=a;$('gq').value='';render()},
+ have(a){if(mine[a])delete mine[a];else mine[a]=1;render()},want(a){touched();goals.push({name:a,cost:ITEMS[a].cost,pic:a});go('road');toast(a+' is on your road')},
+ mat(a){const [i,j]=a.split(':'),g=goals[i];g.got={...g.got,[j]:!g.got?.[j]};render()},
+ go:a=>go(a),me:()=>me()?go('me'):need(()=>go('me')),join:()=>gate()&&joinDlg(),
+ side:a=>{side=a;render()},bf:a=>{bf=a;drawBees()},pick:a=>{f.pick=a;render()},
+ slot(a){const i=+a,h=hive[i],n=f.pick;if(n==='Eraser'){if(!h)return;remember();hive[i]=null}else{remember();if(h&&h[0]===n&&h[1]===!!f.gift)hive[i]=null;else put(hive,i,n,!!f.gift)}$('msg').textContent='';render()},
+ combo(a){const c=COMBOS[a],o=own(),r=coach(hive,o).find(r=>r.c===c);if(!r?.s)return;remember();const over=r.s.filter(q=>hive[q.i]&&!fits(hive,c,q)).length;r.s.forEach(q=>{if(!fits(hive,c,q))put(hive,q.i,q.b,!!(c.gifted||f.gift))});const m=`${c.name} placed in slots ${r.s.map(q=>q.i+1).join(', ')}${over?`, replacing ${over} bee${over>1?'s':''}`:''}.`;$('msg').textContent=m;toast(m);render()},
+ undo(){if(past.length){[hive,f.owned]=JSON.parse(past.pop());$('msg').textContent='';render()}},
+ clear(){remember();hive=blank();$('msg').textContent='Hive cleared. Undo brings it back.';render()},
+ empty(){past.push(JSON.stringify([hive,f.owned]));hive=blank();goals=[];won=[];f.have='0';demo=false;render()},
+ import(){ask(`<h3>Paste a hive code</h3><label class="l">Code<textarea class="f" id="dimp" name="code" rows="3" placeholder="HR1:50:…"></textarea></label><p class="mute">It replaces the hive you are editing. Undo brings yours back.</p><div class="row"><button class="btn main" value="ok">Open hive</button><button class="btn" value="">Cancel</button></div>`,(v,d)=>{const x=decode(d.code);remember();hive=x.h;f.owned=x.o;render()},d=>decode(d.code)?'':'That is not a Honeyroad code. It starts with HR1.')},
+ savehive:()=>saveDlg(),
+ addgoal:()=>goalDlg(),up:a=>{[goals[a],goals[a-1]]=[goals[a-1],goals[a]];touched();render()},down:a=>ACT.up(+a+1),
+ got(a){const g=goals.splice(a,1)[0],{have}=pace(),spent=have>=g.cost?g.cost:0;touched();won.push({...g,spent,at:Date.now()});if(ITEMS[picOfGoal(g)]&&!g.img)mine[picOfGoal(g)]=1;if(spent)f.have=exact(have-spent);toast(spent?`Nice. ${fmt(spent)} honey taken off your total.`:'Nice. Your honey total stays as it is.');render()},
+ back(a){const {spent,at,...g}=won.splice(a,1)[0],{have}=pace();if(spent)f.have=exact((have||0)+spent);goals.unshift(g);render()},
+ done:a=>{goals.splice(a,1);touched();render()},
+ bsend(){const {name,cost}=bond();touched();goals.push({name,cost});go('road')},ssend(){touched();goals.push(...slots());go('road')},
+ wax(a){const p=plan();if(p.length<5)setPlan([...p,a]);else toast('Five waxes is the limit.');render()},unwax(a){const p=plan();p.splice(a,1);setPlan(p);render()},
+ roll(){const r=attempt();rolled=r<0?'Destroyed. Good thing it was practice.':`Survived: ${r} of ${plan().length} waxes worked.`;render()},
+ many(){let lost=0,perfect=0;for(let i=0;i<1000;i++){const r=attempt();if(r<0)lost++;else if(r===plan().length)perfect++}rolled=`Out of 1,000: ${lost} destroyed, ${perfect} perfect.`;render()},
+ com(a){com={kind:a,max:12};if(view.n==='community')render();else go('community')},more(){com.max+=12;render()},
+ comnew:()=>com.kind==='hive'?(go('hive'),saveDlg()):ACT.newguide(),newguide:()=>need(()=>{if(draft?.id)draft=null;go('write')}),
+ open:a=>go('post',a),user:a=>go(a===A.uid?'me':'user',a),
+ use(a){const x=decode(find(a)?.code);if(!x)return;remember();hive=x.h;f.owned=x.o;side='bees';go('hive');toast('Opened. Undo brings your old hive back.')},code:a=>copy(find(a).code),
+ like:a=>need(async()=>{const v=!iLike(a),u=A.people[A.uid],old=u.likes;A.people[A.uid]={...u,likes:{...u.likes,[a]:v}};render();if(!await tryWrite(()=>lined('people',()=>write('people',A.uid,{likes:{[a]:v}})))){A.people[A.uid]={...A.people[A.uid],likes:old};render()}}),
+ del(a){const p=find(a);ask(`<h3>Delete “${esc(p.name)}”?</h3><p>This can’t be undone.</p><div class="row"><button class="btn bad" value="ok">Delete</button><button class="btn" value="">Keep it</button></div>`,async()=>{if(p.priv){if(await tryWrite(()=>A.db.doc('data/users/'+A.uid+'/'+a).delete(),'Deleted')){delete A.priv[a];go('me')}return}const c=p.kind==='hive'?'hives':'guides';if(await tryWrite(()=>lined(c,()=>write(c,p.uid,{items:{[a]:null}})),'Deleted')){A[c][p.uid]={...A[c][p.uid],[a]:null};go(p.uid===A.uid?'me':'community')}})},
+ leave(){ask('<h3>Delete your profile?</h3><p>Your profile, all your hives (private ones too) and all your guides are deleted for good. The hive in the builder stays in this browser.</p><div class="row"><button class="btn bad" value="ok">Delete everything</button><button class="btn" value="">Keep it</button></div>',async()=>{const id=A.uid;if(await tryWrite(async()=>{for(const k of Object.keys(A.priv))await A.db.doc('data/users/'+id+'/'+k).delete();for(const c of ['hives','guides','people'])await lined(c,()=>A.db.doc(c+'/'+id).delete())},'Profile deleted')){delete A.people[id];delete A.hives[id];delete A.guides[id];A.priv={};go('home')}})},
+ editguide(a){const p=find(a);draft={id:a,title:p.name,topic:p.topic,bee:p.bee,hive:p.hive,body:p.text};go('write')},
+ ins(k){const t=$('gb'),s=t.selectionStart,line=s===0||t.value[s-1]==='\n'?'':'\n',x=k==='h'?line+'## ':k==='l'?line+'- ':'[['+draft.bee+']]';t.setRangeText(x,s,t.selectionEnd,'end');draft.body=t.value;t.focus();preview();save()},
+ dropguide(){draft=null;save();go('community')},
+ pubguide(){if(draft.title.trim().length<4)return toast('Give the guide a title.');if(draft.body.trim().length<40)return toast('Write a little more first, at least 40 characters.');need(async()=>{const mine=A.guides[A.uid]||{},id=draft.id||newId('guide');if(!draft.id&&Object.values(mine).filter(Boolean).length>=20)return toast('You already have 20 guides. Delete one first.');
+  const x={name:draft.title.trim(),topic:draft.topic,bee:draft.bee,hive:draft.hive,text:draft.body.trim(),at:mine[id]?.at||Date.now()};if(await tryWrite(()=>lined('guides',()=>write('guides',A.uid,{items:{[id]:x}})),draft.id?'Guide updated':'Guide published')){A.guides[A.uid]={...mine,[id]:x};draft=null;go('post',id)}})},
+ step(a,b){const w=b.closest('.step'),k=w.querySelector('input').dataset.f;if(k==='owned')remember();f[k]=Math.min(+w.dataset.max,Math.max(+w.dataset.min,(Math.floor(+f[k])||0)+ +a));render()}
+};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.closest('form')===null)e.preventDefault();const [a,...r]=b.dataset.a.split(':');ACT[a]?.(r.join(':'),b)});
+addEventListener('input',e=>{const t=e.target;if(t.dataset.f){const k=t.dataset.f;if(t.closest('.step'))return;f[k]=t.type==='checkbox'?t.checked:t.value;if(/have|rate|hours/.test(k))touched();render()}
+ else if(t.dataset.d){draft[t.dataset.d]=t.value;preview();save()}else if(t.id==='q')drawBees();else if(/^g[qs]$/.test(t.id))drawGear();else if(/^com[qfs]$/.test(t.id)){com.max=12;drawCom()}});
+addEventListener('change',e=>{const t=e.target,w=t.closest('.step');if(w){const k=t.dataset.f;if(k==='owned')remember();f[k]=Math.min(+w.dataset.max,Math.max(+w.dataset.min,Math.floor(+t.value)||+w.dataset.min));t.value=f[k];render()}});
+addEventListener('error',e=>{const t=e.target;if(t?.dataset?.item)t.outerHTML=model(t.dataset.item);else if(t?.dataset&&'mat' in t.dataset)t.outerHTML=model('~'+t.dataset.mat,'mp')},true);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==(view.n==='post'?view.arg:view.n))go(h,undefined,true)});
+
+/* scenery */
+$('hhive').innerHTML=[...Array(13)].map((_,i)=>{const x=i%5,y=Math.floor(i/5)+(x%2?.5:0),n=['Basic','Cool','Rad','Shy','Bubble','Honey','Ninja','Baby','Spicy','Frosty','Lion','Music','Rage'][i],c=RC[RARE[n]];return `<g transform="translate(${x*58} ${165-y*67}) scale(.77)"><polygon points="29,7 71,7 92,43.3 71,79.6 29,79.6 8,43.3" fill="${c}" stroke="${c}" stroke-width="12"/><use href="#g-${n}" x="17" y="10" width="66" height="66"/></g>`}).join('');
+$('flowers').innerHTML=[[60,436,'#ff8fa3'],[150,450,'#fff'],[270,430,'#6fb0ff'],[380,446,'#fff'],[610,440,'#ff8fa3'],[700,452,'#6fb0ff'],[760,428,'#fff'],[1010,436,'#ff8fa3'],[1090,420,'#fff'],[1135,446,'#6fb0ff']].map(([x,y,c],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.9:1.25})"><path d="M0 4v28" stroke="#8a6a10" stroke-width="4" stroke-linecap="round"/>${[0,60,120,180,240,300].map(r=>`<path d="M-5-5h10l4-7-4-7H-5l-4 7z" fill="${c}" transform="rotate(${r}) scale(.62)"/>`).join('')}<path d="M-3-5h6l3 5-3 5h-6l-3-5z" fill="#ffc53a"/></g>`).join('');
+
+/* ---------- start ---------- */
+function start(d){let s=d&&d.f?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('honeyroad'))}catch(e){}
+ if(s&&s.f){goals=(s.goals||[]).filter(g=>g&&g.cost>0);won=(s.won||[]).filter(g=>g&&g.cost>0);mine=s.mine&&typeof s.mine==='object'?s.mine:{};tab=s.tab||'home';if(Array.isArray(s.hive))hive=blank().map((_,i)=>{const x=s.hive[i];return x&&COLOR[x[0]]?[x[0],!!x[1]]:null});demo=!!s.demo;draft=s.draft||null;for(const k in f)if(s.f[k]!=null)f[k]=s.f[k];f.puppy=+f.puppy>0;if(!COLOR[f.pick])f.pick='Buoyant'}
+ else{demo=true;const x=decode(make(40,['True Blue','Bluems'],['Bubble','Honey','Cool','Bumble','Frosty','Music','Bucko','Brave']));hive=x.h;f.owned=40;f.sfrom=40;f.sto=45;f.have='600m';setPlan(['soft','hard','caustic']);goals=[{name:'Hive slot 41',cost:SLOT[15]},{name:'Level 10 bees to 12',cost:32e9},{name:'Petal Belt',cost:15e9,pic:'Petal Belt'}];won=[{name:'Hive slot 40',cost:SLOT[14],spent:0,at:Date.now()-864e5}]}
+ go(location.hash.slice(1)||tab,undefined,true)}
+window.claude?.hot?.snapshot(state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+(async()=>{let db=null,user=null;const off=()=>{A.status='off';arrived()};if(!window.claude?.use)return off();
+ try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}if(!db)return off();A.db=db;
+ if(user){[A.uid,A.owner]=[await user.id(),await user.isOwner()];if(await user.can('data.write')===false)A.deny=true}
+ const got=new Set(),timer=setTimeout(()=>{A.status='late';arrived()},10000);
+ const seen=k=>{got.add(k);if(got.size===3){clearTimeout(timer);A.status='ready'}arrived()},fail=()=>{clearTimeout(timer);A.status='lost';arrived()};
+ const sub=(c,put)=>db.collection(c).onSnapshot(s=>{A[c]=Object.fromEntries(s.docs.map(d=>[d.id,put(d.data())]));if(!s.metadata.fromCache)seen(c);else arrived()},fail);
+ sub('people',d=>({name:str(d.name,20)||'A player',bee:str(d.bee,20),bio:str(d.bio,120),likes:d.likes&&typeof d.likes==='object'?d.likes:{}}));
+ sub('hives',d=>d.items||{});sub('guides',d=>d.items||{});
+ db.doc('pack/gear').onSnapshot(s=>{pack=s.exists?s.data().items||{}:{};arrived(true)},()=>{});
+ A.assets=await claude.use('assets').catch(()=>null);if(A.assets)arrived(true);
+ if(A.uid)db.collection('data/users/'+A.uid).onSnapshot(s=>{A.priv=Object.fromEntries(s.docs.filter(d=>/^hive-[a-z0-9]+$/.test(d.id)).map(d=>{const x=d.data();return[d.id,{name:str(x.name,80),text:str(x.text,500),code:str(x.code,200),at:+x.at||0}]}));arrived()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
