@@ -7,7 +7,7 @@ const FLY = (() => {
 
   async function go({ from, art, bee, tab, commit }) {
     if (on) return; if (calm.matches) return commit(); on = true;
-    const fx = document.createElement('div'); fx.className = 'fx'; fx.innerHTML = `<svg class="rd"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline stroke="#000" stroke-width="32"/><polyline stroke="#ee9300" stroke-width="24"/><polyline stroke="#ffb917" stroke-width="16"/><polyline stroke="#fff6cf" stroke-width="4" stroke-dasharray="14 40 5 52"/></g></svg><div class="it3">${art}</div><div class="bee">${bee}</div>`;
+    const fx = document.createElement('div'); fx.className = 'fx'; fx.innerHTML = `<svg class="rd"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline stroke="#000" stroke-width="32"/><polyline stroke="#ffd21f" stroke-width="24"/></g></svg><div class="it3">${art}</div><div class="bee">${bee}</div>`;
     document.body.append(fx); const road = fx.firstChild, item = fx.children[1], b = fx.children[2]; let skip = false, done = false; fx.onclick = () => skip = true;
     const W = innerWidth, H = innerHeight; let last = [0, 0], tilt = 0, sway = 0;
     const put = (x, y, s = 1) => { const dx = x - last[0]; last = [x, y]; tilt += (Math.max(-26, Math.min(26, dx * 1.6)) - tilt) * .2; sway += (Math.max(-34, Math.min(34, -dx * 2.2)) - sway) * .13; b.style.transform = `translate(${x}px,${y + Math.sin(performance.now() / 90) * 3 * s}px) rotate(${tilt}deg) scale(${s})` };

@@ -309,7 +309,7 @@ footer{color:var(--mute);font-size:.86rem;padding-block:10px 40px;text-align:cen
 <script src="gear.js?v=0cacf422"></script>
 <script src="combos.js?v=73b02336"></script>
 <script src="hex.js?v=09412d04"></script>
-<script src="fly.js?v=429143a0"></script>
+<script src="fly.js?v=3ea0c977"></script>
 <script src="man.js?v=f259788a"></script>
 <script>
 {
@@ -524,19 +524,7 @@ function drawRoad(){const {have,rate,h,ok}=pace(),H=have>=0?have:0,past=won.slic
 /* The road is a list of straight pieces. The bee sits at the share of honey saved between two stops, and walks there from wherever it was. */
 let wayW=0,riderAt=0,ride=0,line=[],lens=[];
 const spotAt=L=>{for(let i=0;i<lens.length;i++){if(L<=lens[i]||i===lens.length-1){const t=Math.min(1,L/lens[i]),a=line[i],b=line[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}L-=lens[i]}return line[0]||[0,0]};
-function putBee(L){riderAt=L;const [x,y]=spotAt(L),r=$('rider');r.style.left=x+'px';r.style.top=y+'px';$('way').querySelectorAll('[data-go]').forEach(e=>e.setAttribute('stroke-dasharray',Math.max(0,L+ +e.dataset.go)+' 99999'))}
-/* thick honey between two straight kerbs: wavy folds that follow the road, blobs with a hard shine and bubbles. The full part ends in a few sticky fingers */
-const toss=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
-function goo(line,d,t){const f=v=>v.toFixed(1),P=[];let L=0;for(let i=1;i<line.length;i++){const [x,y]=line[i-1],[u,v]=line[i],l=Math.hypot(u-x,v-y),n=Math.max(1,Math.round(l/6));for(let k=0;k<n;k++)P.push([x+(u-x)*k/n,y+(v-y)*k/n,(v-y)/l,-(u-x)/l,L+l*k/n]);L+=l}
- const at=(p,o)=>f(p[0]+p[2]*o)+' '+f(p[1]+p[3]*o),lane=o=>'M'+P.map((p,i)=>at(p,o(p[4],i))).join('L'),h=t/2;
- /* sticky edge: rounded tongues that reach in from both kerbs. Middle: round puddles that lie on top, each with a shade under it and a hard shine */
- const edge=[-1,1].map(sd=>lane(l=>sd*h*(1.02-.3*Math.abs(Math.sin(l/(sd>0?27:33)+sd))**.6)));
- const blob=(p,o,rx,ry,k,dy=0)=>{const x=p[0]+p[2]*o,y=p[1]+p[3]*o+dy,ux=-p[3],uy=p[2],q=[...Array(10)].map((_,j)=>{const a=j/10*6.283,z=.88+.24*toss(k,j),c=rx*z*Math.cos(a),e=ry*z*Math.sin(a);return[x+ux*c+p[2]*e,y+uy*c+p[3]*e]}),m=(a,b)=>f((a[0]+b[0])/2)+' '+f((a[1]+b[1])/2);return'M'+m(q[9],q[0])+q.map((c,j)=>`Q${f(c[0])} ${f(c[1])} ${m(c,q[(j+1)%10])}`).join('')+'Z'};
- const B=[],D=[],S=[],O=[];for(let i=5,n=0;i<P.length-4;n++){const a=toss(n,1),big=n%3!==2,o=h*(toss(n,2)-.5)*(big?.5:1),p=P[i];if(big){const ry=h*(.34+.22*a),rx=ry*(1.25+.9*toss(n,3));B.push(blob(p,o,rx,ry,n));D.push(blob(p,o,rx,ry,n,h*.13));const x=p[0]+p[2]*o,y=p[1]+p[3]*o;S.push(`M${f(x-ry*.62)} ${f(y-ry*.12)}q${f(ry*.08)} ${f(-ry*.42)} ${f(ry*.55)} ${f(-ry*.46)}M${f(x+ry*.25)} ${f(y-ry*.58)}h.1`);i+=Math.ceil((rx*2+h*.35)/6)}else{O.push([p[0]+p[2]*o,p[1]+p[3]*o,h*(.12+.12*a)]);O.push([p[0]-p[2]*o*.7-p[3]*h*.3,p[1]-p[3]*o*.7+p[2]*h*.3,h*.08]);i+=Math.ceil(h*.75/6)}}
- const coat=c=>`<path d="${d}" fill="none" stroke="${c[0]}" stroke-width="${t}"/><path d="${edge.join('')}" fill="none" stroke="${c[1]}" stroke-width="${f(h*.5)}" stroke-linejoin="round"/><path d="${D.join('')}" fill="${c[1]}"/><path d="${B.join('')}" fill="${c[2]}"/><path d="${S.join('')}" fill="none" stroke="${c[3]}" stroke-width="${f(h*.14)}" stroke-linecap="round"/>${O.map(([x,y,r])=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c[1]}"/><circle cx="${f(x-r*.2)}" cy="${f(y-r*.25)}" r="${f(r*.5)}" fill="${c[3]}"/>`).join('')}`;
- const finger=[[-.62,.62,h*.5],[.05,.95,h*.15],[.6,.7,h*.9]].map(([o,w,g])=>`<path data-go="${f(g)}" d="${lane(()=>h*o)}" fill="none" stroke="#fff" stroke-width="${f(h*w)}" stroke-linecap="round"/>`).join('');
- return`<defs><clipPath id="gcl"><path d="M-99-12H9999V99999H-99z"/></clipPath><mask id="gkerb" maskUnits="userSpaceOnUse" x="-99" y="-99" width="9999" height="99999"><path d="${d}" fill="none" stroke="#fff" stroke-width="${t}"/></mask><mask id="gfull" maskUnits="userSpaceOnUse" x="-99" y="-99" width="9999" height="99999"><path data-go="${f(-h*.35)}" d="${d}" fill="none" stroke="#fff" stroke-width="${t+2}"/>${finger}</mask></defs>
- <path d="${d}" fill="none" stroke="#000" stroke-width="${t+10}"/><g mask="url(#gkerb)">${coat(['#3d3312','#29210a','#524418','#94803a'])}<g mask="url(#gfull)">${coat(['#ffb514','#ec8f00','#ffd02f','#fffbe6'])}</g></g>`}
+function putBee(L){riderAt=L;const [x,y]=spotAt(L),r=$('rider');r.style.left=x+'px';r.style.top=y+'px';}
 function layWay(fresh){const w=$('trail').clientWidth;if(!w||!route.length||(!fresh&&w===wayW))return;const moved=w!==wayW;wayW=w;
  const small=w<860,base=small?200:226,lead=small?70:90,hw=small?88:140,n=route.length,xs=route.map((_,i)=>small?(i%2?w*.19:w*.13)+14:w*(i%2?.6:.4)),lis=[...$('goals').children];
  lis.forEach((li,i)=>{li.style.setProperty('--x',xs[i]+'px');li.style.setProperty('--w',hw+'px');li.classList.toggle('flip',!small&&i%2===0)});
@@ -545,7 +533,7 @@ function layWay(fresh){const w=$('trail').clientWidth;if(!w||!route.length||(!fr
  const m=hw*.433+4;line=[pts[0]];const seg=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=line.length-1;line.push([a[0],a[1]+(i===1?26:m)],[b[0],b[1]-(i===pts.length-1?26:m)],b);seg.push(k)}
  lens=line.slice(1).map((b,i)=>Math.hypot(b[0]-line[i][0],b[1]-line[i][1]));
  const sum=(a,b)=>lens.slice(a,b).reduce((x,y)=>x+y,0),k=route.findIndex(p=>p<1),i=k<0?n:k,start=sum(0,seg[i]),len=sum(seg[i],seg[i]+3),lo=i?.27:.1,to=start+len*(k<0?.5:lo+(.7-lo)*route[k]),d='M'+line.join('L'),t=small?26:42;
- $('way').innerHTML=goo(line,d,t);
+ $('way').innerHTML=`<g fill="none" stroke-linejoin="miter"><path d="${d}" stroke="#000" stroke-width="${t+10}"/><path d="${d}" stroke="#ffd21f" stroke-width="${t}"/></g>`;
  $('rider').innerHTML=(me()?block(beeOf(me())):mascot())+(k<0?'':`<b>${Math.floor(route[k]*100)}%</b>`);
  cancelAnimationFrame(ride);if(matchMedia('(prefers-reduced-motion:reduce)').matches||(moved&&!fresh))return putBee(to);
  const from=Math.min(riderAt,sum(0)),ms=Math.min(2200,300+Math.abs(to-from)*3);let t0;putBee(from);if(Math.abs(to-from)>1)ride=requestAnimationFrame(function step(now){t0??=now;const q=Math.min(1,(now-t0)/ms),e=1-(1-q)**3;putBee(from+(to-from)*e);if(q<1)ride=requestAnimationFrame(step)})}
