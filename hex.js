@@ -14,7 +14,10 @@ const HEX = (() => {
   /* fit them together like honeycomb: every second column sits half a cell lower */
   function comb() {
     for (const box of document.querySelectorAll('.comb')) {
-      const w = box.clientWidth, l = [...box.children]; if (!w) continue; const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, n = Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866; let end = 0;
+      const w = box.clientWidth, l = [...box.children]; if (!w) continue;
+      /* one straight row; on a phone it slides sideways */
+      if (box.classList.contains('line')) { const g = w < 700 ? 6 : 8, W = Math.max((w - (l.length - 1) * g) / l.length, Math.min(150, w * .37)); box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { el.style.left = i * (W + g) + 'px'; el.style.top = 0 }); box.style.height = Math.ceil(W * .866) + 2 + 'px'; continue }
+      const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, n = Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866; let end = 0;
       box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { const c = i % n, y = Math.floor(i / n) * (H + g * 1.15) + (c % 2 ? (H + g * 1.15) / 2 : 0); el.style.left = c * (W * .75 + g) + 'px'; el.style.top = y + 'px'; end = Math.max(end, y + H) }); box.style.height = end + 22 + 'px';
     }
   }

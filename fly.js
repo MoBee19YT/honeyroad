@@ -1,4 +1,4 @@
-/* "Add goal": the bee swoops in, picks the item off its hexagon, paves a little road to Goals and drops it into its new stop. A tap skips it. */
+/* "Add goal": the bee swoops in, picks the item off its hexagon, leaves a trail of honey to Goals and drops it into its new stop. A tap skips it. */
 const FLY = (() => {
   let on = false; const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const io = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2, out = t => 1 - (1 - t) ** 3, mid = b => [b.left + b.width / 2, b.top + b.height / 2];
@@ -7,7 +7,7 @@ const FLY = (() => {
 
   async function go({ from, art, bee, tab, commit }) {
     if (on) return; if (calm.matches) return commit(); on = true;
-    const fx = document.createElement('div'); fx.className = 'fx'; fx.innerHTML = `<svg class="rd"><polyline fill="none" stroke="#ffd21f" stroke-width="30"/><polyline fill="none" stroke="#1b1710" stroke-width="22"/><polyline fill="none" stroke="#fff8e1" stroke-width="3" stroke-dasharray="11 10"/></svg><div class="it3">${art}</div><div class="bee">${bee}</div>`;
+    const fx = document.createElement('div'); fx.className = 'fx'; fx.innerHTML = `<svg class="rd"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline stroke="#2b1500" stroke-width="32"/><polyline stroke="#d97f00" stroke-width="25"/><polyline stroke="#ffb717" stroke-width="17"/><polyline stroke="#fff6cf" stroke-width="4" stroke-dasharray="26 34 6 44"/></g></svg><div class="it3">${art}</div><div class="bee">${bee}</div>`;
     document.body.append(fx); const road = fx.firstChild, item = fx.children[1], b = fx.children[2]; let skip = false, done = false; fx.onclick = () => skip = true;
     const W = innerWidth, H = innerHeight; let last = [0, 0], tilt = 0, sway = 0;
     const put = (x, y, s = 1) => { const dx = x - last[0]; last = [x, y]; tilt += (Math.max(-26, Math.min(26, dx * 1.6)) - tilt) * .2; sway += (Math.max(-34, Math.min(34, -dx * 2.2)) - sway) * .13; b.style.transform = `translate(${x}px,${y + Math.sin(performance.now() / 90) * 3 * s}px) rotate(${tilt}deg) scale(${s})` };
@@ -21,7 +21,7 @@ const FLY = (() => {
         /* 1. swoop in with a loop */
         const c = curve([[x + side * -W * .55, y - 260], [x - side * 60, y + 170], [x + side * 330, y - 60], grab]); await run(820, t => { const e = io(t), p = c(e); put(p[0], p[1], .8 + .2 * e); hold(x, y - Math.max(0, t - .75) * 18, s0 * (1 + Math.max(0, t - .7) * .3), t > .6 ? Math.sin(t * 60) * 5 : 0) });
         burst(x, y, 12, 70);
-        /* 2. carry it to the Goals button and pave a road on the way */
+        /* 2. carry it to the Goals button and leave honey on the way */
         const T = mid(tab.getBoundingClientRect()), up = Math.min(grab[1], T[1]) - 40, f = curve([grab, [grab[0], Math.max(60, up)], [T[0] + (grab[0] - T[0]) * .15, T[1] + (T[1] < H / 2 ? 240 : -300)], T]), pts = [], lines = road.querySelectorAll('polyline');
         await run(1050, t => { const e = io(t), p = f(e), s = 1 - e * .62; put(p[0], p[1], s); hold(p[0] + sway * .5 * s, p[1] + (box.height * .5 + 30) * s, s0 * 1.05 * s, sway); pts.push(p.map(v => v.toFixed(1)).join(',')); lines.forEach(l => l.setAttribute('points', pts.join(' '))) });
         burst(...T, 14, 70); tab.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], { duration: 380 }); road.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }); start = T; size = .38;
