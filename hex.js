@@ -11,12 +11,12 @@ const HEX = (() => {
   const html = (inner, id) => `<span class="hx3" data-hx="${id}"><svg viewBox="-125 -125 250 250" aria-hidden="true"></svg><span class="hi">${inner}</span></span>`;
   /* a whole card: the prism is the card itself and everything written on it turns with it */
   const card = (inner, id, cls = '') => `<article class="hx3 hxc ${cls}" data-hx="${id}"><svg viewBox="-100 -86.6 200 173.2" aria-hidden="true"></svg><div class="hi">${inner}</div></article>`;
-  /* fit them together like honeycomb: every second column sits half a cell lower */
+  /* fit them together like honeycomb: every second column sits half a cell lower. The nine kinds on Home stand 9 x 1 or 3 x 3, so both sides match */
   function comb() {
     for (const box of document.querySelectorAll('.comb')) {
       const w = box.clientWidth, l = [...box.children]; if (!w) continue;
-      const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, n = Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866, V = H + g * 1.15 + W * .024; let end = 0;
-      box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { const c = i % n, y = Math.floor(i / n) * V + (c % 2 ? V / 2 : 0); el.style.left = c * (W * .75 + g) + 'px'; el.style.top = y + 'px'; end = Math.max(end, y + H) }); box.style.height = end + 22 + 'px';
+      const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, nine = !!box.dataset.cols, n = nine ? (w < 820 ? 3 : 9) : Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(nine ? 190 : want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866, V = H + g * 1.15 + W * .024; const x0 = nine ? (w - W - (n - 1) * (W * .75 + g)) / 2 : 0; let end = 0;
+      box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { const c = i % n, y = Math.floor(i / n) * V + (c % 2 ? V / 2 : 0); el.style.left = x0 + c * (W * .75 + g) + 'px'; el.style.top = y + 'px'; end = Math.max(end, y + H) }); box.style.height = end + 22 + 'px';
     }
   }
   const S = new Map();
