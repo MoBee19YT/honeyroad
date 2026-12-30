@@ -524,7 +524,7 @@ function drawRoad(){const {have,rate,h,ok}=pace(),H=have>=0?have:0,past=won.slic
 /* The road is a list of straight pieces. The bee sits at the share of honey saved between two stops, and walks there from wherever it was. */
 let wayW=0,riderAt=0,ride=0,line=[],lens=[];
 const spotAt=L=>{for(let i=0;i<lens.length;i++){if(L<=lens[i]||i===lens.length-1){const t=Math.min(1,L/lens[i]),a=line[i],b=line[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}L-=lens[i]}return line[0]||[0,0]};
-function putBee(L){riderAt=L;const [x,y]=spotAt(L),r=$('rider');r.style.left=x+'px';r.style.top=y+'px';}
+function putBee(L){riderAt=L;const [x,y]=spotAt(L),r=$('rider');r.style.left=x+'px';r.style.top=y+'px';$('gone')?.setAttribute('stroke-dasharray',L+' 99999')}
 function layWay(fresh){const w=$('trail').clientWidth;if(!w||!route.length||(!fresh&&w===wayW))return;const moved=w!==wayW;wayW=w;
  const small=w<860,base=small?200:226,lead=small?70:90,hw=small?88:140,n=route.length,xs=route.map((_,i)=>small?(i%2?w*.19:w*.13)+14:w*(i%2?.6:.4)),lis=[...$('goals').children];
  lis.forEach((li,i)=>{li.style.setProperty('--x',xs[i]+'px');li.style.setProperty('--w',hw+'px');li.classList.toggle('flip',!small&&i%2===0)});
@@ -533,7 +533,7 @@ function layWay(fresh){const w=$('trail').clientWidth;if(!w||!route.length||(!fr
  const m=hw*.433+4;line=[pts[0]];const seg=[];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=line.length-1;line.push([a[0],a[1]+(i===1?26:m)],[b[0],b[1]-(i===pts.length-1?26:m)],b);seg.push(k)}
  lens=line.slice(1).map((b,i)=>Math.hypot(b[0]-line[i][0],b[1]-line[i][1]));
  const sum=(a,b)=>lens.slice(a,b).reduce((x,y)=>x+y,0),k=route.findIndex(p=>p<1),i=k<0?n:k,start=sum(0,seg[i]),len=sum(seg[i],seg[i]+3),lo=i?.27:.1,to=start+len*(k<0?.5:lo+(.7-lo)*route[k]),d='M'+line.join('L'),t=small?26:42;
- $('way').innerHTML=`<g fill="none" stroke-linejoin="miter"><path d="${d}" stroke="#000" stroke-width="${t+10}"/><path d="${d}" stroke="#ffd21f" stroke-width="${t}"/></g>`;
+ $('way').innerHTML=`<g fill="none" stroke-linejoin="miter"><path d="${d}" stroke="#000" stroke-width="${t+10}"/><path d="${d}" stroke="#b87a00" stroke-width="${t}"/><path id="gone" d="${d}" stroke="#ffd21f" stroke-width="${t}"/></g>`;
  $('rider').innerHTML=(me()?block(beeOf(me())):mascot())+(k<0?'':`<b>${Math.floor(route[k]*100)}%</b>`);
  cancelAnimationFrame(ride);if(matchMedia('(prefers-reduced-motion:reduce)').matches||(moved&&!fresh))return putBee(to);
  const from=Math.min(riderAt,sum(0)),ms=Math.min(2200,300+Math.abs(to-from)*3);let t0;putBee(from);if(Math.abs(to-from)>1)ride=requestAnimationFrame(function step(now){t0??=now;const q=Math.min(1,(now-t0)/ms),e=1-(1-q)**3;putBee(from+(to-from)*e);if(q<1)ride=requestAnimationFrame(step)})}
