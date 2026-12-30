@@ -41,5 +41,16 @@ const FLY = (() => {
       if (stop) { pic.style.visibility = card.style.opacity = stop.style.scale = ''; for (const a of stop.getAnimations()) a.cancel() }
     } finally { if (!done) commit(); if (from) from.style.visibility = ''; on = false; fx.remove() }
   }
-  return { go, find, busy: () => on };
+  /* a thing you just got hops from its hexagon to its place on the player, once its hexagon has turned round */
+  function dress(id, spot) {
+    if (calm.matches) return; const to = () => document.querySelector(`.gsp[data-spot="${spot}"]`), first = to()?.querySelector('.goalpic,img'); if (!first) return; first.style.visibility = 'hidden';
+    setTimeout(() => {
+      const a = find([id]), s = to(), pic = s?.querySelector('.goalpic,img'); if (!pic) return; const b = pic.getBoundingClientRect(), pop = () => { pic.style.visibility = ''; s.animate([{ scale: 1.28 }, { scale: .93 }, { scale: 1.04 }, { scale: 1 }], 380) };
+      if (!a || b.bottom < 0 || b.top > innerHeight) return pop();
+      const r = a.getBoundingClientRect(), c = a.firstElementChild.cloneNode(true); c.style.cssText += `;position:fixed;z-index:60;margin:0;left:${r.left}px;top:${r.top}px;width:${r.width}px!important;height:${r.height}px!important;pointer-events:none;object-fit:contain`; c.style.setProperty('width', r.width + 'px', 'important'); c.style.setProperty('height', r.height + 'px', 'important'); document.body.append(c);
+      const x = b.left + b.width / 2 - r.left - r.width / 2, y = b.top + b.height / 2 - r.top - r.height / 2, k = b.width / r.width;
+      c.animate([{ transform: 'none' }, { transform: `translate(${x * .5}px,${Math.min(0, y) - 70 + Math.max(0, y) * .2}px) scale(1.15) rotate(-10deg)`, offset: .5, easing: 'ease-in' }, { transform: `translate(${x}px,${y}px) scale(${k})` }], { duration: 620, easing: 'ease-out' }).onfinish = () => { c.remove(); pop() };
+    }, 1360);
+  }
+  return { go, find, dress, busy: () => on };
 })();

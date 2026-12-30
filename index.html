@@ -206,6 +206,9 @@ label.l{display:block;font-weight:700}label.l .f{margin-top:6px;font-weight:500}
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;align-items:start}.it{padding:0;display:block}.hx3{position:relative;display:block;width:202px;height:202px;flex:none;pointer-events:none}.hx3 svg{display:block}.hx3>svg{width:100%;height:100%;overflow:visible}.hx3 .hi{position:absolute;inset:0;display:grid;place-items:center}.hx3 .hi .goalpic{width:60%!important;height:60%!important;object-fit:contain;filter:drop-shadow(0 5px 3px #5a340099)}
 .hxc.own .hi::after{content:"✓";position:absolute;right:9%;top:40%;width:calc(var(--w)*.13);height:calc(var(--w)*.1126);display:grid;place-items:center;background:#1b1710;color:#ffd21f;font:900 calc(var(--w)*.07)/1 Roboto,sans-serif;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);pointer-events:none}.hxc.turning{z-index:6}.hxc.turning .hb{visibility:hidden}
 .fx{position:fixed;inset:0;z-index:70;overflow:hidden;cursor:pointer}.fx>*{position:absolute;left:0;top:0;pointer-events:none}.fx svg.rd{width:100%;height:100%}.fx .bee{width:112px;height:112px;margin:-56px 0 0 -56px}.fx .bee svg{width:100%;height:100%;overflow:visible}.fx .it3{width:100px;height:100px;margin:-50px 0 0 -50px}.fx .it3 .goalpic{width:100%!important;height:100%!important;object-fit:contain}.fx i{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.ggrid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}.gman{position:sticky;top:14px;width:min(100%,calc((100vh - 28px)*.78));margin:0 auto;aspect-ratio:11/14}.gman>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gsp{position:absolute;aspect-ratio:1/.866;translate:-50% -50%;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;--rc:#17120a;--rim:#6a4a14;--ed:#080502;clip-path:none}.gsp .hx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 0 #0b0904)}.gsp .goalpic,.gsp>img{position:relative;width:60%!important;height:auto!important;aspect-ratio:1;object-fit:contain;filter:brightness(0) invert(.55) sepia(1) hue-rotate(5deg);opacity:.4}.gsp.has{--rc:#ffcd1a;--rim:#ffe05a;--ed:#dc8f00}.gsp.has .goalpic,.gsp.has>img{filter:none;opacity:1;width:66%!important}.gsp[aria-pressed=true]{--rim:#fff8e1}.gsp[aria-pressed=true] .hx{filter:drop-shadow(0 0 7px #ffd21f)}.gsp:hover{--rim:#fff3b8}.gsp:focus-visible{outline:0;--rim:#ff7a1f}.gsp>.gl{position:absolute;top:calc(100% - 7px);left:50%;translate:-50% 0;white-space:nowrap;background:#12110e;color:#fff8e1;font:700 12px/1 Roboto,sans-serif;padding:4px 7px;opacity:0;pointer-events:none;z-index:2}.gsp:hover>.gl,.gsp:focus-visible>.gl,.gsp[aria-pressed=true]>.gl{opacity:1}.gsp:hover,.gsp[aria-pressed=true]{z-index:2}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr);gap:18px}.gman{position:relative;top:0;width:min(100%,400px)}}
 .comb{position:relative;margin-top:6px}.comb.line{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}.comb.line>*{scroll-snap-align:start}.hxc{position:absolute;width:var(--w);height:calc(var(--w)*.866);color:#201703;pointer-events:none}.hxc .hi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:calc(var(--w)*.03) 0 calc(var(--w)*.045);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);pointer-events:auto;text-align:center}
 .hxo{position:absolute;inset:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.hxo:focus-visible{outline:none;background:#fff6}.hxc .hp{width:calc(var(--w)*.35);height:calc(var(--w)*.35);pointer-events:none}.hxc .hp .goalpic{width:100%!important;height:100%!important;object-fit:contain;filter:drop-shadow(0 4px 2px #7a4a0088)}
 .hxc h3{font:400 calc(var(--w)*.069)/1.05 'Lilita One',Roboto,sans-serif;max-width:86%;text-wrap:balance;pointer-events:none;color:#201703}.hxc .price{font:900 calc(var(--w)*.056)/1.25 Roboto,sans-serif;color:#6b3a00;pointer-events:none}.hxc.own .price{color:#3b1f00}.hm{display:flex;height:calc(var(--w)*.09);margin:1px 0 5px;pointer-events:none}.hm .mp,.hm img{width:calc(var(--w)*.09);height:calc(var(--w)*.09);margin:0 -1px;object-fit:contain}
@@ -234,7 +237,7 @@ dialog.hexd{--c:min(74px,18vw);--h:polygon(50% 0,100% var(--c),100% calc(100% - 
  <div class="head"><h2>Gear</h2><button class="btn" id="gpicl" data-a="pics" hidden>Add real pictures</button></div>
  <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><b id="gown"></b><span class="mute">Tap a hexagon for materials and stats.</span></div><div class="bar" style="margin-top:10px"><i id="gbar" style="background:var(--go)"></i></div></div>
  <div class="filters"><input class="f" id="gq" type="search" placeholder="Find gear, a shop or a material" aria-label="Find gear"><select class="f" id="gs" aria-label="Show"><option value="">All gear</option><option value="no">Still missing</option><option value="yes">I have it</option></select></div>
- <div class="chips" id="gkinds" style="margin-bottom:14px"></div><div id="glist"></div>
+ <div class="chips" id="gkinds" style="margin-bottom:14px"></div><div class="ggrid"><div class="gman" id="gman"></div><div id="glist"></div></div>
 </section>
 <style>
 .calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
@@ -307,7 +310,8 @@ footer{color:var(--mute);font-size:.86rem;padding-block:10px 40px;text-align:cen
 <script src="gear.js?v=0cacf422"></script>
 <script src="combos.js?v=73b02336"></script>
 <script src="hex.js?v=4ddedc5b"></script>
-<script src="fly.js?v=88beaf64"></script>
+<script src="fly.js?v=165227e3"></script>
+<script src="man.js?v=13b178af"></script>
 <script>
 {
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
@@ -361,7 +365,7 @@ const blank=()=>Array(50).fill(null);
 let goals=[],won=[],mine={},found={},pack={},tab='home',hive=blank(),past=[],demo=false,draft=null;
 let f={owned:50,pick:'Buoyant',gift:false,mut:0,have:'0',rate:'500m',hours:3,bfrom:1,bto:15,bees:1,puppy:false,bonus:0,sfrom:25,sto:30,w1:'none',w2:'none',w3:'none',w4:'none',w5:'none'};
 let view={n:'home'},side='bees',bf='All',com={kind:'hive',max:12},rolled='';
-const state=()=>({goals,won,mine,found,tab,hive,f,demo,draft});
+const state=()=>({goals,won,mine,worn,found,tab,hive,f,demo,draft});
 const save=()=>{try{localStorage.setItem('honeyroad',JSON.stringify(state()))}catch(e){}};
 const own=()=>Math.min(50,Math.max(25,Math.floor(+f.owned)||25));
 const face=(n,c='pt')=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true"><use href="#f-${COLOR[n]?n:'Basic'}"/></svg>`;
@@ -562,11 +566,16 @@ const wayRO=new ResizeObserver(()=>layWay(false));wayRO.observe($('trail'));
 
 /* ---------- gear ---------- */
 let gkind='tool';
+/* the player wears the dearest thing you have in every spot, unless you picked another one */
+let worn={},gside='';
+const spotOf=n=>{const i=ITEMS[n];return i.t==='guard'?(/^Left/.test(i.stats)?'guardL':'guardR'):i.t},fitsSpot=k=>Object.keys(ITEMS).filter(n=>spotOf(n)===k),wears=k=>worn[k]&&mine[worn[k]]&&spotOf(worn[k])===k?worn[k]:fitsSpot(k).filter(n=>mine[n]).sort((a,b)=>ITEMS[a].cost-ITEMS[b].cost).pop();
+function drawMan(q){const at=q?'':gkind==='guard'?gside:gkind;$('gman').innerHTML=MAN.svg+Object.entries(MAN.SPOTS).map(([k,[t,x,y,w]])=>{const n=wears(k),l=fitsSpot(k),on=at===k||!q&&gkind==='guard'&&!gside&&/^guard/.test(k);return`<button class="gsp${n?' has':''}" data-spot="${k}" data-a="gspot:${k}" aria-pressed="${on}" aria-label="${t}: ${n?esc(n):'empty'}. Show what fits here" style="left:${x/MAN.W*100}%;top:${y/MAN.H*100}%;width:${w/MAN.W*100}%">${HX}${itemArt(n||l[Math.floor(l.length/2)])}<span class="gl">${t}</span></button>`}).join('')}
 function drawGear(){const all=Object.keys(ITEMS).filter(n=>ITEMS[n].t!=='amulet'),have=all.filter(n=>mine[n]).length,q=key($('gq').value),k=q?'':gkind,w=$('gs').value;
  $('gkinds').innerHTML=[...Object.entries(KINDS).filter(([k])=>k!=='amulet'),['','Everything']].map(([v,n])=>`<button data-a="gkind:${v}" aria-pressed="${!q&&v===gkind}">${n}</button>`).join('');
  $('gown').textContent=`You have ${have} of ${all.length}`;$('gbar').style.width=have/all.length*100+'%';$('gpicl').hidden=!A.assets;
- const show=all.filter(n=>{const i=ITEMS[n];return(!k||i.t===k)&&(!w||(w==='yes')===!!mine[n])&&(!q||key(n+i.shop+i.mats.map(m=>m[1])+i.stats).includes(q))});
- $('glist').innerHTML=Object.keys(KINDS).map(t=>{const l=show.filter(n=>ITEMS[n].t===t);return l.length?`<div class="kind"><h3 style="font-size:1.5rem">${KINDS[t]}</h3><span class="mute">${l.length}</span></div><div class="comb">${l.map(n=>{const i=ITEMS[n];return HEX.card(`<button class="hxo" data-a="gopen:${esc(n)}" aria-label="About ${esc(n)}"></button><div class="hp">${itemArt(n)}</div><h3>${esc(n)}</h3><div class="price">${price(n)}</div><div class="hm">${i.mats.map(([,m])=>matArt(m)).join('')}</div><div class="hb"><button data-a="have:${esc(n)}" aria-pressed="${!!mine[n]}">${mine[n]?'Got it ✓':'I have it'}</button>${i.cost&&!mine[n]?`<button data-a="want:${esc(n)}">Add goal</button>`:''}</div>`,'g-'+key(n),mine[n]?'own':'')}).join('')}</div>`:''}).join('')||`<div class="card empty">${mascot()}<h3>No gear like that</h3><p class="mute">Try another word or filter.</p></div>`}
+ const show=all.filter(n=>{const i=ITEMS[n];return(!k||i.t===k)&&(k!=='guard'||!gside||spotOf(n)===gside)&&(!w||(w==='yes')===!!mine[n])&&(!q||key(n+i.shop+i.mats.map(m=>m[1])+i.stats).includes(q))});
+ drawMan(q);
+ $('glist').innerHTML=Object.keys(KINDS).map(t=>{const l=show.filter(n=>ITEMS[n].t===t);return l.length?`<div class="kind"><h3 style="font-size:1.5rem">${t==='guard'&&k&&gside?MAN.SPOTS[gside][0]+' guards':KINDS[t]}</h3><span class="mute">${l.length}</span></div><div class="comb">${l.map(n=>{const i=ITEMS[n];return HEX.card(`<button class="hxo" data-a="gopen:${esc(n)}" aria-label="About ${esc(n)}"></button><div class="hp">${itemArt(n)}</div><h3>${esc(n)}</h3><div class="price">${price(n)}</div><div class="hm">${i.mats.map(([,m])=>matArt(m)).join('')}</div><div class="hb"><button data-a="have:${esc(n)}" aria-pressed="${!!mine[n]}">${mine[n]?'Got it ✓':'I have it'}</button>${i.cost&&!mine[n]?`<button data-a="want:${esc(n)}">Add goal</button>`:''}</div>`,'g-'+key(n),mine[n]?'own':'')}).join('')}</div>`:''}).join('')||`<div class="card empty">${mascot()}<h3>No gear like that</h3><p class="mute">Try another word or filter.</p></div>`}
 /* editors can swap the block models for real pictures: pasted one by one, or many files matched by name */
 const PICS=()=>[...Object.keys(ITEMS),...Object.keys(MAT)],wiki=n=>'https://bee-swarm-simulator.fandom.com/wiki/'+encodeURIComponent(n.replace(/ /g,'_')).replace(/'/g,'%27');
 async function squarePic(x){const u=URL.createObjectURL(x);try{const i=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u}),c=document.createElement('canvas'),m=Math.max(i.width,i.height),z=256/m;c.width=c.height=256;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,(256-i.width*z)/2,(256-i.height*z)/2,i.width*z,i.height*z);return await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){return null}finally{URL.revokeObjectURL(u)}}
@@ -725,14 +734,16 @@ function render(){const y=scrollY,bs=document.body.style;bs.minHeight=document.d
 function arrived(pics){drawWho();if(['home','community','post','me','user'].includes(view.n)||pics&&/gear|road/.test(view.n)&&!document.activeElement?.matches('input'))render()}
 
  /* everything about one item, in a hexagon of its own */
-function gearDlg(n){const i=ITEMS[n];ask(`${HEX.html(itemArt(n),'dlg')}<h3>${esc(n)}</h3><div class="price">${price(n)}</div>${i.shop?`<p class="mute">${esc(i.shop)}</p>`:''}${i.mats.length?costList(i.cost,i.mats):''}${i.stats?`<p class="st2">${esc(i.stats)}</p>`:''}<div class="row">${i.t==='amulet'?'':`<button type="button" class="btn" data-a="have:${esc(n)}" aria-pressed="${!!mine[n]}">${mine[n]?'Got it ✓':'I have it'}</button>`}${i.cost&&!mine[n]?`<button type="button" class="btn main" data-a="want:${esc(n)}">Add goal</button>`:''}</div><button class="btn" value="">Close</button>`,()=>{});$('dlg').classList.add('hexd');HEX.mount()}
+function gearDlg(n){const i=ITEMS[n];ask(`${HEX.html(itemArt(n),'dlg')}<h3>${esc(n)}</h3><div class="price">${price(n)}</div>${i.shop?`<p class="mute">${esc(i.shop)}</p>`:''}${i.mats.length?costList(i.cost,i.mats):''}${i.stats?`<p class="st2">${esc(i.stats)}</p>`:''}<div class="row">${i.t==='amulet'?'':`<button type="button" class="btn" data-a="have:${esc(n)}" aria-pressed="${!!mine[n]}">${mine[n]?'Got it ✓':'I have it'}</button>`}${i.cost&&!mine[n]?`<button type="button" class="btn main" data-a="want:${esc(n)}">Add goal</button>`:''}${mine[n]&&i.t!=='amulet'&&wears(spotOf(n))!==n?`<button type="button" class="btn main" data-a="wear:${esc(n)}">Wear it</button>`:''}</div><button class="btn" value="">Close</button>`,()=>{});$('dlg').classList.add('hexd');HEX.mount()}
 const ACT={
  gopen:n=>gearDlg(n),
  cmore(){cmax+=24;drawCombos()},cclear(){for(const i of ['cq','cb','cn','ck','cs'])$(i).value='';drawCombos()},
  pics:()=>picDlg(),
- gcat(a){gkind=a;$('gq').value='';$('gs').selectedIndex=0;gearY=0;go('gear')},
- gkind(a){gearY=0;gkind=a;$('gq').value='';render()},
- have(a){const add=!mine[a];if(add)mine[a]=1;else delete mine[a];render();if($('dlg').open&&$('dlg').classList.contains('hexd'))$('dlg').close();HEX.flip([`g-${key(a)}`,`h-${key(a)}`],add)},
+ gspot(a){const g=/^guard/.test(a);gkind=g?'guard':a;gside=g?a:'';gearY=0;$('gq').value='';render();const t=$('glist').getBoundingClientRect().top;if(t>innerHeight*.75)scrollBy({top:t-innerHeight*.4,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})},
+ wear(a){worn[spotOf(a)]=a;$('dlg').close();render();toast('Wearing '+a)},
+ gcat(a){gside='';gkind=a;$('gq').value='';$('gs').selectedIndex=0;gearY=0;go('gear')},
+ gkind(a){gearY=0;gside='';gkind=a;$('gq').value='';render()},
+ have(a){const add=!mine[a];if(add)mine[a]=1;else delete mine[a];render();if($('dlg').open&&$('dlg').classList.contains('hexd'))$('dlg').close();HEX.flip([`g-${key(a)}`,`h-${key(a)}`],add);const k=spotOf(a);if(add&&view.n==='gear'&&wears(k)===a)FLY.dress(`g-${key(a)}`,k)},
  want(a){if(FLY.busy())return;const from=FLY.find([`g-${key(a)}`,`h-${key(a)}`]);if($('dlg').open)$('dlg').close();FLY.go({from,art:itemArt(a),bee:mascot(''),tab:document.querySelector('.tabs [data-t=road]'),commit(){gearY=view.n==='gear'?scrollY:0;touched();goals.push({name:a,cost:ITEMS[a].cost,pic:a});go('road');toast(a+' is on your way')}})},
  mat(a){const [i,j]=a.split(':'),g=goals[i];g.got={...g.got,[j]:!g.got?.[j]};render()},
  go:a=>go(a),me:()=>me()?go('me'):need(()=>go('me')),join:()=>gate()&&joinDlg(),
@@ -782,7 +793,7 @@ $('flowers').innerHTML=[[60,436,'#ff8fa3'],[150,450,'#fff'],[270,430,'#6fb0ff'],
 
 /* ---------- start ---------- */
 function start(d){let s=d&&d.f?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('honeyroad'))}catch(e){}
- if(s&&s.f){goals=(s.goals||[]).filter(g=>g&&g.cost>0);won=(s.won||[]).filter(g=>g&&g.cost>0);mine=s.mine&&typeof s.mine==='object'?s.mine:{};found=s.found&&typeof s.found==='object'?s.found:{};tab=s.tab||'home';if(Array.isArray(s.hive))hive=blank().map((_,i)=>{const x=s.hive[i];return x&&COLOR[x[0]]?[x[0],!!x[1],x[2]>0&&x[2]<9?+x[2]:0]:null});demo=!!s.demo;draft=s.draft||null;for(const k in f)if(s.f[k]!=null)f[k]=s.f[k];f.puppy=+f.puppy>0;if(!COLOR[f.pick])f.pick='Buoyant'}
+ if(s&&s.f){goals=(s.goals||[]).filter(g=>g&&g.cost>0);won=(s.won||[]).filter(g=>g&&g.cost>0);mine=s.mine&&typeof s.mine==='object'?s.mine:{};worn=s.worn&&typeof s.worn==='object'?s.worn:{};found=s.found&&typeof s.found==='object'?s.found:{};tab=s.tab||'home';if(Array.isArray(s.hive))hive=blank().map((_,i)=>{const x=s.hive[i];return x&&COLOR[x[0]]?[x[0],!!x[1],x[2]>0&&x[2]<9?+x[2]:0]:null});demo=!!s.demo;draft=s.draft||null;for(const k in f)if(s.f[k]!=null)f[k]=s.f[k];f.puppy=+f.puppy>0;if(!COLOR[f.pick])f.pick='Buoyant'}
  else{demo=true;const x=decode(make(40,['True Blue','Bluems'],['Bubble','Honey','Cool','Bumble','Frosty','Music','Bucko','Brave']));hive=x.h;f.owned=40;f.sfrom=40;f.sto=45;f.have='600m';setPlan(['soft','hard','caustic']);goals=[{name:'Hive slot 41',cost:SLOT[15]},{name:'Level 10 bees to 12',cost:32e9},{name:'Petal Belt',cost:15e9,pic:'Petal Belt'}];won=[{name:'Hive slot 40',cost:SLOT[14],spent:0,at:Date.now()-864e5}]}
  go(location.hash.slice(1)||tab,undefined,true)}
 window.claude?.hot?.snapshot(state);
