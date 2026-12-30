@@ -1,9 +1,10 @@
 /* The yellow 3D hexagons that the gear cards are made of. Each one is a little prism: its corners are placed in 3D, shaded and drawn
-   once as flat polygons, the same look as the cube bees. They stand still. */
+   once as flat polygons, the same look as the cube bees. They stand still; only the one
+   whose "I have it" was pressed turns around once. */
 const HEX = (() => {
-  const R = 100, COIN = { y: .46, p: -.34 }, CARD = { y: 0, p: .2 }, TAU = Math.PI * 2;
+  const R = 100, COIN = { y: 0, p: .2 }, CARD = { y: 0, p: .2 }, TAU = Math.PI * 2;
   const ring = r => [0, 1, 2, 3, 4, 5].map(i => [r * Math.cos(i * TAU / 6), r * Math.sin(i * TAU / 6)]);
-  const OUT = ring(R), RIM = ring(94), LIGHT = [-.36, -.66, .66], CELLS = [[0, 0], ...[0, 1, 2, 3, 4, 5].map(i => [44 * Math.cos((i + .5) * TAU / 6), 44 * Math.sin((i + .5) * TAU / 6)])];
+  const OUT = ring(R), RIM = ring(94), LIGHT = [-.36, -.66, .66];
   const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   const tint = (c, k) => 'rgb(' + c.map((v, i) => Math.round(k > 1 ? v + (255 - v) * Math.min(1, k - 1) : v + ([176, 88, 0][i] - v) * Math.min(1, (1 - k) * 1.5))) + ')';
   const FACE1 = rgb('#ffe05a'), PIT1 = rgb('#ffcd1a'), SIDE1 = rgb('#e99a00'), FACE2 = rgb('#ffb52e'), PIT2 = rgb('#f29100'), SIDE2 = rgb('#c26a00'), LINE = '#dc9200';
@@ -20,7 +21,7 @@ const HEX = (() => {
   const S = new Map();
 
   function draw(s) {
-    const T = s.card ? 13 : 24, INN = s.card ? RIM : ring(80), dip = s.card ? 5 : 10, SIDE = s.own ? SIDE2 : SIDE1, FACE = s.own ? FACE2 : FACE1, PIT = s.own ? PIT2 : PIT1;
+    const T = 13, INN = RIM, dip = 5, SIDE = s.own ? SIDE2 : SIDE1, FACE = s.own ? FACE2 : FACE1, PIT = s.own ? PIT2 : PIT1;
     const cy = Math.cos(s.y), sy = Math.sin(s.y), cp = Math.cos(s.p), sp = Math.sin(s.p);
     const turn = (x, y, z) => { const a = x * cy + z * sy, b = z * cy - x * sy; return [a, y * cp - b * sp, y * sp + b * cp] };
     const P = (x, y, z) => { const v = turn(x, y, z), k = 1 / (1 - v[2] / 800); return [v[0] * k, v[1] * k] };
@@ -32,10 +33,12 @@ const HEX = (() => {
     const pit = front ? T - dip : -T + dip;
     for (let i = 0; i < 6; i++) { const a = INN[i], b = INN[(i + 1) % 6], m = turn(-Math.cos((i + .5) * TAU / 6), -Math.sin((i + .5) * TAU / 6), 0); o += poly([P(...a, z), P(...b, z), P(...b, pit), P(...a, pit)], tint(SIDE, lit(m) * .92)) }
     o += poly(INN.map(q => P(q[0] * .985, q[1] * .985, pit)), tint(PIT, k));
-    if (front && s.card) o += ''; else if (front) o += `<path d="${CELLS.map(([x, y]) => 'M' + ring(24).map(q => P(x + q[0], y + q[1], pit).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('')}" fill="none" stroke="${LINE}" stroke-width="3"/>`;
+    if (front) o += '';
+    else if (s.tick) { const m = [[-46, 4], [-29, -13], [-11, 6], [30, -36], [47, -19], [-11, 39]], q = (d, c) => poly(m.map(([x, y]) => P(-x * s.tick, y * s.tick + d, pit)), c); o += q(5, '#b56400') + q(0, '#1b1710') }
     else { const box = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(q => P(...q, pit)), '#1b1710'); o += box(-36, -34, 17, 32) + box(19, -34, 17, 32) + box(-28, 20, 56, 11) + box(-38, 10, 11, 14) + box(27, 10, 11, 14) }
     s.svg.innerHTML = o;
     if (s.card) {
+      s.hi.style.visibility = front ? '' : 'hidden';
       const h = T - dip, c = P(0, 0, h), ex = P(1, 0, h), ey = P(0, 1, h), w = s.w / 200;
       s.hi.style.transform = `matrix(${[ex[0] - c[0], ex[1] - c[1], ey[0] - c[0], ey[1] - c[1], c[0] * w, c[1] * w].map(v => v.toFixed(4))})`; return;
     }
@@ -49,6 +52,18 @@ const HEX = (() => {
     for (const el of document.querySelectorAll('.hx3')) { const k = el.dataset.hx, old = S.get(k); if (old && old.el === el) { if (el.offsetWidth && el.offsetWidth !== old.w) { old.w = el.offsetWidth; draw(old) } continue }
       const card = el.classList.contains('hxc'), s = { card, own: el.classList.contains('own'), ...(card ? CARD : COIN), el, svg: el.firstChild, hi: el.lastChild, w: el.offsetWidth || 190 }; S.set(k, s); draw(s) }
   }
+  /* half a turn to the back, a tick gets stamped on it, and half a turn on to the new colour */
+  function flip(ids, own) {
+    const s = ids.map(k => S.get(k)).find(s => s && s.el.offsetWidth); if (!s || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, A = 420, B = own ? 460 : 0, C = 460, t0 = performance.now(); s.own = !own; s.el.classList.toggle('own', !own); s.el.classList.add('turning');
+    const step = now => {
+      if (!s.el.isConnected) return; const t = now - t0, end = t >= A + B + C;
+      s.y = end ? 0 : t < A ? Math.PI * ease(t / A) : t < A + B ? Math.PI : Math.PI * (1 + ease((t - A - B) / C));
+      if (s.y > Math.PI / 2 || end) { s.own = own; s.el.classList.toggle('own', own) }
+      const k = Math.min(1, Math.max(0, (t - A + 60) / 200)); s.tick = own ? .001 + (k < 1 ? k * (2.1 - 1.1 * k) * 1.12 : 1.12 - .12 * Math.min(1, (t - A - 140) / 120)) : 0;
+      s.el.style.transform = end ? '' : `scale(${(1 + .1 * Math.sin(Math.min(1, t / (A + B + C)) * Math.PI)).toFixed(3)})`; if (end) { s.tick = 0; s.el.classList.remove('turning') } draw(s); if (!end) requestAnimationFrame(step);
+    }; step(t0);
+  }
   let lay = 0; addEventListener('resize', () => { cancelAnimationFrame(lay); lay = requestAnimationFrame(() => { comb(); for (const s of S.values()) if (s.el.offsetWidth) { s.w = s.el.offsetWidth; draw(s) } }) });
-  return { html, card, mount };
+  return { html, card, mount, flip };
 })();
