@@ -1,10 +1,10 @@
 /* The yellow 3D hexagons that the gear cards are made of. Each one is a little prism: its corners are placed in 3D, shaded and drawn
-   once as flat polygons. Seen from the front each is an exact regular hexagon with a bevelled edge. They stand still; only the one
+   once as flat polygons. Seen from the front each is an exact regular hexagon with a raised rim. They stand still; only the one
    whose "I have it" was pressed turns around once. */
 const HEX = (() => {
   const R = 100, REST = { y: 0 }, TAU = Math.PI * 2;
   const ring = r => [0, 1, 2, 3, 4, 5].map(i => [r * Math.cos(i * TAU / 6), r * Math.sin(i * TAU / 6)]);
-  const OUT = ring(R), RIM = ring(91.5), LIGHT = [-.36, -.66, .66];
+  const OUT = ring(R), RIM = ring(89), LEAN = .26, LIP = 5.5, LIGHT = [-.36, -.66, .66];
   const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   const tint = (c, k) => 'rgb(' + c.map((v, i) => Math.round(k > 1 ? v + (255 - v) * Math.min(1, k - 1) : v + ([176, 88, 0][i] - v) * Math.min(1, (1 - k) * 1.5))) + ')';
   const FACE1 = rgb('#ffe05a'), PIT1 = rgb('#ffcd1a'), SIDE1 = rgb('#e99a00'), FACE2 = rgb('#ffb52e'), PIT2 = rgb('#f29100'), SIDE2 = rgb('#c26a00'), LINE = '#dc9200';
@@ -15,27 +15,25 @@ const HEX = (() => {
   function comb() {
     for (const box of document.querySelectorAll('.comb')) {
       const w = box.clientWidth, l = [...box.children]; if (!w) continue;
-      /* one straight row; on a phone it slides sideways */
-      if (box.classList.contains('line')) { const g = w < 700 ? 6 : 8, W = Math.max((w - (l.length - 1) * g) / l.length, Math.min(150, w * .37)); box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { el.style.left = i * (W + g) + 'px'; el.style.top = 0 }); box.style.height = Math.ceil(W * .866) + 2 + 'px'; continue }
-      const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, n = Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866; let end = 0;
-      box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { const c = i % n, y = Math.floor(i / n) * (H + g * 1.15) + (c % 2 ? (H + g * 1.15) / 2 : 0); el.style.left = c * (W * .75 + g) + 'px'; el.style.top = y + 'px'; end = Math.max(end, y + H) }); box.style.height = end + 22 + 'px';
+      const g = w < 560 ? 7 : 11, want = +box.dataset.w || 285, n = Math.max(2, Math.min(l.length < 2 ? 2 : 99, Math.round((w - want * .25) / (want * .75 + g)))), W = Math.min(want * 1.25, (w - (n - 1) * g) / (.75 * (n - 1) + 1)), H = W * .866, V = H + g * 1.15 + W * .024; let end = 0;
+      box.style.setProperty('--w', W + 'px'); l.forEach((el, i) => { const c = i % n, y = Math.floor(i / n) * V + (c % 2 ? V / 2 : 0); el.style.left = c * (W * .75 + g) + 'px'; el.style.top = y + 'px'; end = Math.max(end, y + H) }); box.style.height = end + 22 + 'px';
     }
   }
   const S = new Map();
 
   function draw(s) {
     const T = 13, INN = RIM, SIDE = s.own ? SIDE2 : SIDE1, FACE = s.own ? FACE2 : FACE1, PIT = s.own ? PIT2 : PIT1;
-    const cy = Math.cos(s.y), sy = Math.sin(s.y), side = Math.abs(sy), cp = Math.cos(.2 * side), sp = Math.sin(.2 * side);
-    const turn = (x, y, z) => { const a = x * cy + z * sy, b = z * cy - x * sy; return [a, y * cp - b * sp, y * sp + b * cp] };
-    const P = (x, y, z) => { const v = turn(x, y, z), k = 1 / (1 - v[2] * side / 800); return [v[0] * k, v[1] * k] };
+    const cy = Math.cos(s.y), sy = Math.sin(s.y), side = Math.abs(sy);
+    const turn = (x, y, z) => { const a = x * cy + z * sy, b = z * cy - x * sy; return [a, y, b] };
+    const P = (x, y, z) => { const v = turn(x, y, z), k = 1 / (1 - v[2] * side / 800); return [v[0] * k, v[1] * k + (T - v[2]) * LEAN] };
     const lit = n => .72 + .44 * (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
     const pts = l => l.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), poly = (l, f) => `<polygon points="${pts(l)}" fill="${f}"/>`;
     const n = turn(0, 0, 1), front = n[2] > 0, z = front ? T : -T; let o = '';
-    for (let i = 0; i < 6; i++) { const a = OUT[i], b = OUT[(i + 1) % 6], m = turn(Math.cos((i + .5) * TAU / 6), Math.sin((i + .5) * TAU / 6), 0); if (m[2] > 0) o += poly([P(...a, T), P(...b, T), P(...b, -T), P(...a, -T)], tint(SIDE, lit(m))) }
+    for (let i = 0; i < 6; i++) { const a = OUT[i], b = OUT[(i + 1) % 6], m = turn(Math.cos((i + .5) * TAU / 6), Math.sin((i + .5) * TAU / 6), 0); if (m[2] + LEAN * m[1] > .001) o += poly([P(...a, T), P(...b, T), P(...b, -T), P(...a, -T)], tint(SIDE, lit(m))) }
     const k = 1 - .14 * side; o += poly(OUT.map(q => P(...q, z)), tint(FACE, k));
     const pit = z;
-    for (let i = 0; i < 6; i++) { const j = (i + 1) % 6, up = -Math.sin((i + .5) * TAU / 6); o += poly([P(...OUT[i], z), P(...OUT[j], z), P(...INN[j], z), P(...INN[i], z)], tint(FACE, k * (up > 0 ? 1 + .45 * up : 1 + .3 * up))) }
-    o += poly(INN.map(q => P(...q, z)), tint(SIDE, .95)) + poly(INN.map(q => P(q[0] * .985, q[1] * .985, z)), tint(PIT, k));
+    /* the rim stands up: behind its upper half you see the inner wall, and the floor lies a step lower */
+    { const r = 89, rh = r * .866, q = LIP / 3.464; o += poly(INN.map(p => P(...p, z)), tint(SIDE, .8)) + poly([[r / 2, LIP - rh], [r - q, LIP / 2], [r / 2, rh], [-r / 2, rh], [q - r, LIP / 2], [-r / 2, LIP - rh]].map(p => P(...p, z)), tint(PIT, k)); }
     if (front) o += '';
     else if (s.tick) { const m = [[-46, 4], [-29, -13], [-11, 6], [30, -36], [47, -19], [-11, 39]], q = (d, c) => poly(m.map(([x, y]) => P(-x * s.tick, y * s.tick + d, pit)), c); o += q(5, '#b56400') + q(0, '#1b1710') }
     else { const box = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(q => P(...q, pit)), '#1b1710'); o += box(-36, -34, 17, 32) + box(19, -34, 17, 32) + box(-28, 20, 56, 11) + box(-38, 10, 11, 14) + box(27, 10, 11, 14) }
